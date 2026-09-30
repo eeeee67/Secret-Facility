@@ -1,6 +1,13 @@
 name: Build Secret Facility NeoForge Pack
 
 on:
+  push:
+    paths:
+      - "**/*.jar"
+      - "**/*.zip"
+      - "config/**"
+      - "tools/**"
+      - ".github/workflows/build-neoforge-pack.yml"
   workflow_dispatch:
     inputs:
       full_decompile:
