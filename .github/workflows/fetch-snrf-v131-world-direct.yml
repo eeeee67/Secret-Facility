@@ -1,0 +1,36 @@
+name: Direct Download SNRF V1.3.1 World Folder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download folder as one archive
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -L --fail --retry 3 --retry-delay 3 --max-time 900             -A 'Mozilla/5.0'             'https://drive.usercontent.google.com/download?id=1TXROf7xpHEN61mkeIpGn7594t2NDbzvN&export=download&confirm=t'             -o out/SNRF-V1.3.1-World-direct.bin
+          file out/SNRF-V1.3.1-World-direct.bin
+          ls -lh out/SNRF-V1.3.1-World-direct.bin
+
+      - name: Validate archive
+        run: |
+          set +e
+          unzip -l out/SNRF-V1.3.1-World-direct.bin | head -150
+          7z l out/SNRF-V1.3.1-World-direct.bin | head -150
+          true
+
+      - name: Upload direct result
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-v1.3.1-world-direct
+          path: out/SNRF-V1.3.1-World-direct.bin
+          if-no-files-found: error
+          retention-days: 7
