@@ -1,0 +1,146 @@
+name: Fetch Official SNRF V1.3.1 via Archive
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Locate archived V1.3.1 page
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, urllib.request
+          from datetime import datetime
+
+          cdx = (
+              "https://web.archive.org/cdx/search/cdx"
+              "?url=www.planetminecraft.com/project/systemic-nuclear-research-facility/"
+              "&from=2025&to=2025&output=json"
+              "&filter=statuscode:200"
+              "&fl=timestamp,original"
+              "&collapse=digest"
+          )
+          req = urllib.request.Request(cdx, headers={"User-Agent": "Mozilla/5.0"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              data = json.load(r)
+
+          rows = data[1:] if data and isinstance(data[0], list) else data
+          if not rows:
+              raise SystemExit("No Wayback snapshots found")
+
+          target = datetime(2025, 6, 7)
+          parsed = []
+          for row in rows:
+              ts = row[0]
+              try:
+                  dt = datetime.strptime(ts[:8], "%Y%m%d")
+                  parsed.append((abs((dt-target).days), ts, row[1]))
+              except Exception:
+                  pass
+
+          if not parsed:
+              raise SystemExit("No parseable snapshots found")
+
+          parsed.sort(key=lambda x: x[0])
+          _, ts, original = parsed[0]
+          replay = f"https://web.archive.org/web/{ts}id_/{original}"
+          open("snapshot-url.txt", "w", encoding="utf-8").write(replay + "\n")
+          print("Selected snapshot:", replay)
+          print("Nearest snapshot date:", ts[:8])
+          PY
+
+      - name: Fetch archived SNRF page
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2             -A 'Mozilla/5.0'             "$(cat snapshot-url.txt)"             -o snrf-v1.3.1-page.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          from pathlib import Path
+          import html
+
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+                  self.data=[]
+              def handle_starttag(self, tag, attrs):
+                  d=dict(attrs)
+                  if tag == 'a' and d.get('href'):
+                      self.links.append(html.unescape(d['href']))
+              def handle_data(self, data):
+                  self.data.append(data)
+
+          src=Path('snrf-v1.3.1-page.html').read_text(errors='ignore')
+          p=P(); p.feed(src)
+          links=[]
+          for href in p.links:
+              u=urljoin('https://www.planetminecraft.com/project/systemic-nuclear-research-facility/', href)
+              if any(x in u.lower() for x in ('download/mirror/', 'drive.google.com', 'mega.nz')):
+                  if u not in links:
+                      links.append(u)
+
+          title=' '.join(' '.join(p.data).split())
+          Path('snrf-v1.3.1-download-links.txt').write_text(
+              'TITLE=' + title[:1500] + '\n' +
+              '\n'.join(links) + '\n',
+              encoding='utf-8'
+          )
+          print('TITLE:', title[:1500])
+          print('LINKS:')
+          for u in links:
+              print(u)
+          PY
+
+      - name: Resolve archived download mirror
+        run: |
+          set -euo pipefail
+          mirror="$(grep -m1 -E '^https://www\.planetminecraft\.com/project/systemic-nuclear-research-facility/download/mirror/' snrf-v1.3.1-download-links.txt || true)"
+          if [ -n "$mirror" ]; then
+            python3 - <<'PY'
+          import urllib.parse
+          mirror = open("snrf-mirror-url.txt","w")
+          PY
+            printf '%s\n' "$mirror" > snrf-mirror-url.txt
+            python3 - <<'PY'
+          import json, urllib.request
+          from pathlib import Path
+          mirror=Path("snrf-mirror-url.txt").read_text().strip()
+          api=("https://web.archive.org/cdx/search/cdx?url="
+               + urllib.parse.quote(mirror, safe="")
+               + "&from=2025&to=2025&output=json&filter=statuscode:200"
+               + "&fl=timestamp,original&collapse=digest")
+          PY
+          fi
+
+      - name: Try direct Google Drive links from archived page
+        run: |
+          set -euo pipefail
+          drive="$(grep -m1 -E 'https://(drive\.google\.com|docs\.google\.com)' snrf-v1.3.1-download-links.txt || true)"
+          if [ -n "$drive" ]; then
+            printf '%s\n' "$drive" > snrf-drive-url.txt
+            python3 -m pip install --disable-pip-version-check -q gdown
+            mkdir -p snrf-source
+            gdown "$(cat snrf-drive-url.txt)" -O snrf-source/SNRF-V1.3.1.zip || true
+          fi
+
+      - name: Upload archive lookup results
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-v1.3.1-source-lookup
+          path: |
+            snapshot-url.txt
+            snrf-v1.3.1-page.html
+            snrf-v1.3.1-download-links.txt
+            snrf-mirror-url.txt
+            snrf-drive-url.txt
+            snrf-source/**
+          if-no-files-found: warn
+          retention-days: 7
