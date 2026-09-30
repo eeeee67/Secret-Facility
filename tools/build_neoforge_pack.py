@@ -276,7 +276,7 @@ def main():
                 "project_id": rec["project_id"], "slug": rec["slug"], "title": rec["title"],
                 "version": rec["version_number"], "filename": f["filename"],
                 "sha1": sha(data, "sha1"), "sha512": sha(data, "sha512"),
-                "url": f["url"], "role": rec["role"], "source": rec["source"]
+                "url": f["url"], "role": rec["role"], "source": rec["source"], "kind": rec.get("kind", "mod")
             })
         except Exception as e:
             unresolved.append({"query": rec["slug"], "project": rec["title"], "reason": f"Download failed: {e}"})
