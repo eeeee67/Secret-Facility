@@ -1,0 +1,85 @@
+name: Fetch SNRF Region Files Fast
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch region folder
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 90 \
+            -A 'Mozilla/5.0' \
+            'https://drive.google.com/drive/folders/1eGWq1m3PM4sr1ee4L67h0NhGa6TSY-jH' \
+            -o region-folder.html
+
+      - name: Build region file manifest
+        run: |
+          python3 - <<'PY'
+          import re, html
+          from pathlib import Path
+
+          s=Path('region-folder.html').read_text(errors='ignore')
+          rows=[]
+          for m in re.finditer(
+              r'<tr[^>]*data-selectable[^>]*data-id="([A-Za-z0-9_-]{20,45})"[^>]*>.*?'
+              r'<strong[^>]*class="DNoYtb"[^>]*>(.*?)</strong>',
+              s, flags=re.I|re.S):
+              fid=m.group(1)
+              name=re.sub(r'<[^>]+>','',m.group(2))
+              name=html.unescape(name).strip()
+              if name.endswith('.mca'):
+                  rows.append((fid,name))
+
+          rows=sorted(dict(rows).items(), key=lambda x:x[1])
+          Path('region-files.txt').write_text(
+              '\n'.join(f'{fid}\t{name}' for fid,name in rows) + '\n',
+              encoding='utf-8'
+          )
+          print('REGION FILE COUNT:', len(rows))
+          print(Path('region-files.txt').read_text()[:20000])
+          PY
+
+      - name: Download region files in parallel
+        run: |
+          set -euo pipefail
+          mkdir -p regions
+          count=0
+
+          while IFS=$'\t' read -r fid name; do
+            [ -z "$fid" ] && continue
+            (
+              echo "Downloading $name"
+              curl -fsSL --retry 3 --retry-delay 2 --max-time 180 \
+                -A 'Mozilla/5.0' \
+                "https://drive.usercontent.google.com/download?id=${fid}&export=download&confirm=t" \
+                -o "regions/${name}"
+            ) &
+            count=$((count+1))
+            if [ "$count" -ge 8 ]; then
+              wait -n
+              count=$((count-1))
+            fi
+          done < region-files.txt
+          wait
+
+          echo '--- DOWNLOADED REGION FILES ---'
+          find regions -type f -printf '%f %s bytes\n' | sort | head -500
+          echo 'COUNT:' "$(find regions -type f | wc -l)"
+
+      - name: Upload region files
+        uses: actions/upload-artifact@v4
+        with:
+          name: SNRF-V1.3.1-region-files
+          path: |
+            region-files.txt
+            regions/**
+          if-no-files-found: error
+          retention-days: 7
