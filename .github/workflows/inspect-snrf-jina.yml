@@ -1,0 +1,38 @@
+name: Inspect Jina SNRF Page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Jina page
+        run: |
+          set +e
+          curl -sS -L --max-time 120             -A 'Mozilla/5.0'             'https://r.jina.ai/http://www.planetminecraft.com/project/systemic-nuclear-research-facility/?time_machine=y-2025'             -o page.txt
+          echo "curl_status=$?" > status.txt
+          wc -c page.txt >> status.txt || true
+          head -80 page.txt || true
+      - name: Fetch Jina current page
+        run: |
+          set +e
+          curl -sS -L --max-time 120             -A 'Mozilla/5.0'             'https://r.jina.ai/http://www.planetminecraft.com/project/systemic-nuclear-research-facility/'             -o current.txt
+          echo "current_bytes:" >> status.txt
+          wc -c current.txt >> status.txt || true
+          grep -inE 'V1\.3\.1|V1\.3|V1\.4|Download|Google Drive|mirror' current.txt | head -80 || true
+      - name: Upload inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: jina-snrf-page-inspection
+          path: |
+            page.txt
+            current.txt
+            status.txt
+          if-no-files-found: error
+          retention-days: 7
