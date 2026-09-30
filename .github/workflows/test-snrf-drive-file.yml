@@ -1,0 +1,35 @@
+name: Test SNRF Individual Drive File
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download level.dat
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 --max-time 60             -A 'Mozilla/5.0'             'https://drive.usercontent.google.com/download?id=1kwyWA0dMwLos51lHK0PNNlaUp_SNHmaZ&export=download&confirm=t'             -o level.dat
+          file level.dat
+          ls -lh level.dat
+      - name: Download resources.zip
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 --max-time 60             -A 'Mozilla/5.0'             'https://drive.usercontent.google.com/download?id=1BGwOU8tWI4Mx45UJBoQk4C7aaIBeRshF'             -o resources.zip
+          file resources.zip
+          unzip -l resources.zip || true
+      - name: Upload test files
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-individual-file-test
+          path: |
+            level.dat
+            resources.zip
+          if-no-files-found: error
+          retention-days: 7
