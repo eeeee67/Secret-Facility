@@ -1,0 +1,19 @@
+{
+	"pack": {
+    "supported_formats": [
+      15,
+      15
+    ],
+		"pack_format": 15,
+		"description": [
+			{
+				"text": "Higher Heights Datapack          ",
+				"color": "#6000ff"
+			},
+			{
+				"text": "Modified for the SNRF     ",
+				"color": "#ff8000"
+			}
+		]
+	}
+}
