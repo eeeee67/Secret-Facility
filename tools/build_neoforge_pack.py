@@ -40,16 +40,16 @@ def read_mod_metadata(jar):
             names = set(z.namelist())
             if "META-INF/mods.toml" in names:
                 raw = z.read("META-INF/mods.toml").decode("utf-8", "replace")
-                out["mod_ids"] = re.findall(r"\bmodId\s*=\s*"([^"]+)"", raw)
-                mnames = re.findall(r"\bdisplayName\s*=\s*"([^"]+)"", raw)
-                vers = re.findall(r"\bversion\s*=\s*"([^"]+)"", raw)
+                out["mod_ids"] = re.findall(r'\bmodId\s*=\s*"([^"]+)"', raw)
+                mnames = re.findall(r'\bdisplayName\s*=\s*"([^"]+)"', raw)
+                vers = re.findall(r'\bversion\s*=\s*"([^"]+)"', raw)
                 out["name"] = mnames[0] if mnames else None
                 out["version"] = vers[0] if vers else None
             if "META-INF/neoforge.mods.toml" in names:
                 raw = z.read("META-INF/neoforge.mods.toml").decode("utf-8", "replace")
-                out["mod_ids"] = re.findall(r"\bmodId\s*=\s*"([^"]+)"", raw)
-                mnames = re.findall(r"\bdisplayName\s*=\s*"([^"]+)"", raw)
-                vers = re.findall(r"\bversion\s*=\s*"([^"]+)"", raw)
+                out["mod_ids"] = re.findall(r'\bmodId\s*=\s*"([^"]+)"', raw)
+                mnames = re.findall(r'\bdisplayName\s*=\s*"([^"]+)"', raw)
+                vers = re.findall(r'\bversion\s*=\s*"([^"]+)"', raw)
                 out["name"] = mnames[0] if mnames else out["name"]
                 out["version"] = vers[0] if vers else out["version"]
             if "fabric.mod.json" in names:
@@ -210,6 +210,7 @@ def main():
     unresolved = []
     resolved = {}
     queue = [(p["slug"], p["type"], "base-stack", p.get("role")) for p in cfg["projects"]]
+    queue.extend((p["query"], "datapack", "base-stack", p.get("role")) for p in cfg.get("datapacks", []))
 
     for item in inventory:
         for mid in item.get("mod_ids") or []:
@@ -246,8 +247,10 @@ def main():
                 resolved[pid] = {
                     "project_id": pid, "slug": project.get("slug"), "title": project.get("title"),
                     "version_id": version["id"], "version_number": version.get("version_number"),
-                    "file": file_info, "source": source, "role": role
+                    "file": file_info, "source": source, "role": role, "kind": kind
                 }
+            if kind != "mod":
+                continue
             for dep in version.get("dependencies", []):
                 if dep.get("dependency_type") != "required" or not dep.get("version_id"):
                     continue
@@ -264,7 +267,8 @@ def main():
     downloaded = []
     for rec in resolved.values():
         f = rec["file"]
-        dest = MODS_OUT / safe_name(f["filename"])
+        target_dir = MODS_OUT if rec.get("kind", "mod") == "mod" else DATA_OUT
+        dest = target_dir / safe_name(f["filename"])
         try:
             data = download_file(f, dest)
             downloaded.append({
@@ -288,7 +292,7 @@ def main():
         "minecraft": TARGET_MC,
         "neoforge": neoforge,
         "uploaded_jars": inventory,
-        "resolved_mods": downloaded,
+        "resolved_files": downloaded,
         "unresolved": unresolved,
         "local_packs": packs,
         "notes": [
@@ -300,8 +304,8 @@ def main():
     }
     (REPORT_OUT / "compatibility-report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    lines = [f"# NeoForge {TARGET_MC} Compatibility Report", "", f"NeoForge target: {neoforge or 'not resolved'}", "", "## Resolved"]
-    lines += [f"- {x['title']} — {x['version']} — {x['filename']}" for x in downloaded]
+    lines = [f"# NeoForge {TARGET_MC} Compatibility Report", "", f"NeoForge target: {neoforge or 'not resolved'}", "", "## Resolved files"]
+    lines += [f"- {x['kind']} — {x['title']} — {x['version']} — {x['filename']}" for x in downloaded]
     lines += ["", "## Needs manual replacement / review"]
     lines += [f"- {x.get('query')} — {x.get('reason')}" for x in unresolved] or ["- None reported."]
     lines += ["", "## Packs found"]
