@@ -1,0 +1,129 @@
+name: Fetch SNRF V1.3.1 via Jina Proxy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch historical Planet Minecraft page through Jina
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 90 \
+            'https://r.jina.ai/http://www.planetminecraft.com/project/systemic-nuclear-research-facility/?time_machine=y-2025' \
+            -o snrf-v1.3.1-page.txt
+
+          echo '--- VERSION / DOWNLOAD INFO ---'
+          grep -inE 'V1\.3\.1|V1\.3|V1\.4 BETA|Google Drive|download/mirror|Download page' snrf-v1.3.1-page.txt | head -80 || true
+
+      - name: Extract likely old download URL
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from urllib.parse import urljoin
+
+          s=Path('snrf-v1.3.1-page.txt').read_text(errors='ignore')
+          urls=[]
+          for u in re.findall(r'https?://[^)\s<>"]+', s):
+              u=u.rstrip('.,')
+              if any(k in u.lower() for k in (
+                  'download/mirror/',
+                  'drive.google.com',
+                  'mega.nz',
+                  'mediafire.com'
+              )):
+                  if u not in urls:
+                      urls.append(u)
+
+          print('FOUND URLS:')
+          for u in urls:
+              print(u)
+          Path('snrf-candidate-url.txt').write_text(
+              (urls[0] if urls else '') + '\n',
+              encoding='utf-8'
+          )
+          PY
+
+      - name: Resolve Planet Minecraft mirror through Jina
+        run: |
+          set -euo pipefail
+          candidate="$(cat snrf-candidate-url.txt || true)"
+          if [ -z "$candidate" ]; then
+            echo 'No candidate URL found'
+            exit 0
+          fi
+
+          if echo "$candidate" | grep -qi 'planetminecraft.com/project/systemic-nuclear-research-facility/download/mirror/'; then
+            curl -fsSL --retry 3 --retry-delay 2 --max-time 90 \
+              "https://r.jina.ai/http://$candidate" \
+              -o snrf-mirror.txt || true
+          else
+            cp snrf-v1.3.1-page.txt snrf-mirror.txt
+          fi
+
+          echo '--- MIRROR INFO ---'
+          grep -inE 'drive.google.com|docs.google.com|mega.nz|mediafire.com|\.zip|\.7z|\.rar' snrf-mirror.txt | head -100 || true
+
+      - name: Download source archive
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          text='\n'.join([
+              Path('snrf-v1.3.1-page.txt').read_text(errors='ignore'),
+              Path('snrf-mirror.txt').read_text(errors='ignore'),
+          ])
+          urls=[]
+          for u in re.findall(r'https?://[^)\s<>"]+', text):
+              u=u.rstrip('.,')
+              if any(k in u.lower() for k in ('drive.google.com','docs.google.com','mega.nz','mediafire.com')):
+                  if u not in urls:
+                      urls.append(u)
+
+          Path('snrf-final-download-url.txt').write_text(
+              (urls[0] if urls else '') + '\n',
+              encoding='utf-8'
+          )
+          print('FINAL:', urls[0] if urls else 'NONE')
+          PY
+
+          url="$(cat snrf-final-download-url.txt || true)"
+          if [ -z "$url" ]; then
+            echo 'No direct host URL found'
+            exit 0
+          fi
+
+          mkdir -p snrf-source
+          if echo "$url" | grep -qiE 'drive.google.com|docs.google.com'; then
+            python3 -m pip install --disable-pip-version-check -q gdown
+            gdown "$url" -O snrf-source/SNRF-V1.3.1-source.zip
+          else
+            curl -fL --retry 3 --retry-delay 2 --max-time 180 "$url" -o snrf-source/SNRF-V1.3.1-source.zip
+          fi
+
+          file snrf-source/SNRF-V1.3.1-source.zip
+          unzip -l snrf-source/SNRF-V1.3.1-source.zip | head -120 || true
+          7z l snrf-source/SNRF-V1.3.1-source.zip | head -120 || true
+
+      - name: Upload SNRF source
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-v1.3.1-source-jina
+          path: |
+            snrf-v1.3.1-page.txt
+            snrf-candidate-url.txt
+            snrf-mirror.txt
+            snrf-final-download-url.txt
+            snrf-source/**
+          if-no-files-found: warn
+          retention-days: 7
