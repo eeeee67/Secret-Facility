@@ -31,8 +31,14 @@ jobs:
           java-version: "21"
 
       - name: Analyze SNRF and resolve 1.21.1 NeoForge files
+        env:
+          FULL_DECOMPILE: ${{ inputs.full_decompile }}
         run: |
-          python3 tools/build_neoforge_pack.py --full-decompile
+          if [ "$FULL_DECOMPILE" = "true" ]; then
+            python3 tools/build_neoforge_pack.py --full-decompile
+          else
+            python3 tools/build_neoforge_pack.py
+          fi
 
       - name: Create install bundle
         run: |
