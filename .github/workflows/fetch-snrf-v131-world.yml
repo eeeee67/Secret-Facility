@@ -1,0 +1,55 @@
+name: Fetch Exact SNRF V1.3.1 World
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download exact SNRF world folder
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -q gdown
+          mkdir -p snrf-world
+          gdown --folder 'https://drive.google.com/drive/folders/1TXROf7xpHEN61mkeIpGn7594t2NDbzvN'             -O snrf-world
+          echo '--- WORLD FILES ---'
+          find snrf-world -type f -printf '%p %s bytes\n' | sort | head -300
+
+      - name: Verify Minecraft world
+        run: |
+          set -euo pipefail
+          echo '--- TOP LEVEL ---'
+          find snrf-world -maxdepth 2 -type f -printf '%p\n' | sort | head -300
+
+          echo '--- WORLD MARKERS ---'
+          for f in level.dat level.dat_old session.lock; do
+            find snrf-world -type f -name "$f" -print || true
+          done
+
+          echo '--- REGION FILES ---'
+          find snrf-world -type f -path '*/region/*.mca' | wc -l
+          find snrf-world -type f -path '*/region/*.mca' | head -30
+
+      - name: Create world archive
+        run: |
+          set -euo pipefail
+          cd snrf-world
+          zip -qr ../SNRF-V1.3.1-Systemic-Nuclear-Research-Facility-World.zip .
+          cd ..
+          ls -lh SNRF-V1.3.1-Systemic-Nuclear-Research-Facility-World.zip
+
+      - name: Upload exact world
+        uses: actions/upload-artifact@v4
+        with:
+          name: SNRF-V1.3.1-Systemic-Nuclear-Research-Facility-World
+          path: |
+            SNRF-V1.3.1-Systemic-Nuclear-Research-Facility-World.zip
+            snrf-world/**
+          if-no-files-found: error
+          retention-days: 7
