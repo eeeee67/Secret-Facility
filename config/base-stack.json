@@ -1,0 +1,28 @@
+{
+  "minecraft": "1.21.1",
+  "loader": "neoforge",
+  "purpose": "Core mods already selected for the RockyroadGamez Secret Facility project. The workflow resolves each to a 1.21.1 NeoForge build and deduplicates dependencies.",
+  "projects": [
+    {"slug":"create","type":"mod","role":"machinery"},
+    {"slug":"project-red-core","type":"mod","role":"logic"},
+    {"slug":"project-red-integration","type":"mod","role":"logic"},
+    {"slug":"project-red-transmission","type":"mod","role":"wiring"},
+    {"slug":"project-red-expansion","type":"mod","role":"machines"},
+    {"slug":"project-red-fabrication","type":"mod","role":"circuits"},
+    {"slug":"additional-redstone","type":"mod","role":"redstone"},
+    {"slug":"cc-tweaked","type":"mod","role":"computers"},
+    {"slug":"cccbridge","type":"mod","role":"integration"},
+    {"slug":"powerstones","type":"mod","role":"wireless"},
+    {"slug":"create-proximity","type":"mod","role":"sensors"},
+    {"slug":"better-elevators-mod","type":"mod","role":"elevators"},
+    {"slug":"create-addon-info-display","type":"mod","role":"displays"},
+    {"slug":"create-microcontrollers","type":"mod","role":"programmable-machinery"},
+    {"slug":"security-craft","type":"mod","role":"security"},
+    {"slug":"philipps-alarm-mod","type":"mod","role":"alarms"},
+    {"slug":"jei","type":"mod","role":"recipes"}
+  ],
+  "datapacks": [
+    {"query":"Moar Redstone","role":"wireless redstone / sensors / timers"},
+    {"query":"Create: Completely Create","role":"Create automation recipes"}
+  ]
+}
