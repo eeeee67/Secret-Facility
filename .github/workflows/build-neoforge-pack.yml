@@ -1,0 +1,65 @@
+name: Build Secret Facility NeoForge Pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      full_decompile:
+        description: "Decompile uploaded SNRF JARs for compatibility inspection"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Analyze SNRF and resolve 1.21.1 NeoForge files
+        run: |
+          python3 tools/build_neoforge_pack.py --full-decompile
+
+      - name: Create install bundle
+        run: |
+          cat > dist/INSTALL.md <<'EOF'
+          # RockyroadGamez Secret Facility
+
+          Target Minecraft: 1.21.1
+          Loader: NeoForge
+
+          The mods folder contains only resolved 1.21.1 NeoForge builds.
+          resourcepacks and datapacks contain assets found in the uploaded SNRF material.
+
+          The original SNRF 1.20.1 Forge files are not copied into the output pack.
+          See reports/compatibility-report.json for every resolved item and every item that needs a manual replacement.
+
+          The eventual SNRF facility structure will be imported separately; this bundle is the mod/asset compatibility workspace.
+          EOF
+
+          cd dist
+          zip -qr ../RockyroadGamez-Secret-Facility-1.21.1-NeoForge.zip .
+
+      - name: Upload build bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: RockyroadGamez-Secret-Facility-1.21.1-NeoForge
+          path: |
+            RockyroadGamez-Secret-Facility-1.21.1-NeoForge.zip
+            dist/reports/**
+          if-no-files-found: error
+          retention-days: 30
