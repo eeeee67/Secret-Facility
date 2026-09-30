@@ -1,0 +1,48 @@
+name: Fetch SNRF Google Drive Source
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download SNRF Google Drive folder
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -q gdown
+          mkdir -p snrf-drive
+          gdown --folder 'https://drive.google.com/drive/folders/1C2RFlY-ImSySOpPYXwzcsDa8GE4oxdQk?usp=sharing'             -O snrf-drive --remaining-ok
+          echo '--- DOWNLOADED FILES ---'
+          find snrf-drive -type f -printf '%p %s bytes\n' | sort | head -200
+
+      - name: Search for V1.3.1 / V1.3 world
+        run: |
+          echo '--- VERSION FILENAMES ---'
+          find snrf-drive -type f \( -iname '*1.3*' -o -iname '*snrf*' -o -iname '*systemic*' -o -iname '*.zip' \) -printf '%p\n' | sort | head -200 || true
+          echo '--- WORLD DIRECTORIES ---'
+          find snrf-drive -type d -iname 'Systemic Nuclear Research Facility' -o -iname '*Systemic*' -print | head -50 || true
+
+      - name: Package downloaded source for inspection
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          cp -a snrf-drive out/SNRF-Google-Drive-Source
+          cd out
+          zip -qr ../SNRF-Google-Drive-Source.zip SNRF-Google-Drive-Source
+          ls -lh ../SNRF-Google-Drive-Source.zip
+
+      - name: Upload source
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-google-drive-source
+          path: |
+            SNRF-Google-Drive-Source.zip
+            snrf-drive/**
+          if-no-files-found: warn
+          retention-days: 7
