@@ -1,0 +1,62 @@
+name: Fetch Official SNRF Legacy Download
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Planet Minecraft time-machine page
+        run: |
+          set -e
+          curl -L --fail --retry 3 --retry-delay 2             -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36'             'https://www.planetminecraft.com/project/systemic-nuclear-research-facility/?time_machine=y-2025'             -o snrf-time-machine.html
+          curl -L --fail --retry 3 --retry-delay 2             -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36'             'https://www.planetminecraft.com/project/systemic-nuclear-research-facility/'             -o snrf-current.html
+
+      - name: Extract download targets
+        run: |
+          python3 - <<'PY'
+          import re, html, pathlib
+
+          out = []
+
+          for fn in ['snrf-time-machine.html', 'snrf-current.html']:
+              s = pathlib.Path(fn).read_text(errors='ignore')
+              out.append(f'===== {fn} =====')
+              for pat in [
+                  r'https?://[^"\\\'<> ]*drive\\.google\\.com[^"\\\'<> ]*',
+                  r'https?://[^"\\\'<> ]*planetminecraft\\.com/project/systemic-nuclear-research-facility/download/[^"\\\'<> ]*',
+                  r'href=[\\\'"]([^\\\'"]*(?:download|mirror)[^\\\'"]*)[\\\'"]'
+              ]:
+                  for m in re.findall(pat, s, flags=re.I):
+                      val = html.unescape(m if isinstance(m, str) else m[0])
+                      if val not in out:
+                          out.append(val)
+
+              # Show nearby text around version markers and download labels.
+              for key in ['V1.3.1', 'Download page', 'Google Drive', 'download/mirror']:
+                  idx = s.lower().find(key.lower())
+                  if idx >= 0:
+                      out.append(f'--- context: {key} ---')
+                      out.append(re.sub(r'\\s+', ' ', s[max(0, idx-1000):idx+2500])[:3500])
+
+          pathlib.Path('snrf-download-info.txt').write_text('\\n'.join(out), encoding='utf-8')
+          PY
+
+          echo '--- title/version markers ---' | tee -a snrf-download-info.txt
+          grep -oiE '.{0,120}(V1\\.3\\.1|V1\\.4 BETA|Systemic Nuclear Research Facility).{0,180}' snrf-time-machine.html | head -40 | tee -a snrf-download-info.txt || true
+
+      - name: Upload fetched page and link report
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-official-legacy-source
+          path: |
+            snrf-time-machine.html
+            snrf-current.html
+            snrf-download-info.txt
+          retention-days: 7
