@@ -12,44 +12,31 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Download exact SNRF V1.3.1 folder
+      - name: Download remaining exact SNRF region files
+        shell: bash
         run: |
           set -euo pipefail
-          python3 -m pip install --disable-pip-version-check -q gdown
-          mkdir -p snrf-v1.3.1
-          gdown --folder 'https://drive.google.com/drive/folders/1BGAWSyinfO1K6kLTkX69v00fQPS2aPyN'             -O snrf-v1.3.1
-          echo '--- DOWNLOADED ---'
-          find snrf-v1.3.1 -type f -printf '%p %s bytes\n' | sort | head -500
+          mkdir -p missing
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1piT6bxzDe-4x_XM0CALXNN5tjx5XRT6f&export=download&confirm=t' -o 'missing/r.-1.2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1yf9K247IiIQLvGgmsS-WKW-Mg4kUHZGq&export=download&confirm=t' -o 'missing/r.-2.2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1P-Jzoh_h-6l7Z6WRPAnU2gSqXlbYOPaW&export=download&confirm=t' -o 'missing/r.-3.2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1zRBoy2g4kLPO-d-7RP-UoxfqU_c_2Gix&export=download&confirm=t' -o 'missing/r.0.2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1XPuXLfZsvfdtDxd_iHASmE3MI9ik5jO1&export=download&confirm=t' -o 'missing/r.1.2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=19GONJv4j82wy-zPpycYGvXAY93i14sdn&export=download&confirm=t' -o 'missing/r.2.-1.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1AkugcANPkNWxEznlcs5PuFANplIVPKvo&export=download&confirm=t' -o 'missing/r.2.-2.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1QXKgQXS6fj36NbaUU6Q36y3GuFS5qg5_&export=download&confirm=t' -o 'missing/r.2.0.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=1nJAFoUMSaRHCRqN00wjy9sWFXReZwo33&export=download&confirm=t' -o 'missing/r.2.1.mca'
+          curl -fsSL --retry 6 --retry-delay 5 -A 'Mozilla/5.0' 'https://drive.usercontent.google.com/download?id=16CFzof8kMH1xYV7Q6x6jR2dn37KZFgUo&export=download&confirm=t' -o 'missing/r.2.2.mca'
 
-      - name: Verify world archive
-        run: |
-          set -euo pipefail
-          echo '--- CANDIDATES ---'
-          find snrf-v1.3.1 -type f \(             -iname '*Systemic Nuclear Research Facility*' -o             -iname '*V1.3.1*' -o             -iname '*V1.3*' -o             -iname '*.zip' -o             -iname '*.7z' -o             -iname '*.rar'           \) -printf '%p %s bytes\n' | sort | head -500
-
-          echo '--- ARCHIVE CONTENTS ---'
-          while IFS= read -r f; do
-            echo "===== $f ====="
-            case "$f" in
-              *.zip) unzip -l "$f" | head -150 || true ;;
-              *.7z|*.rar) 7z l "$f" | head -150 || true ;;
-            esac
-          done < <(find snrf-v1.3.1 -type f \( -iname '*.zip' -o -iname '*.7z' -o -iname '*.rar' \) | sort)
-
-      - name: Package exact V1.3.1 source
-        run: |
-          set -euo pipefail
-          cd snrf-v1.3.1
-          zip -qr ../SNRF-V1.3.1-Exact-Official-Source.zip .
-          cd ..
-          ls -lh SNRF-V1.3.1-Exact-Official-Source.zip
-
-      - name: Upload exact source
+          for f in missing/*.mca; do
+            size=$(stat -c%s "$f")
+            test "$size" -gt 8192
+            echo "$(basename "$f") $size bytes"
+          done
+      - name: Upload remaining regions
         uses: actions/upload-artifact@v4
         with:
-          name: SNRF-V1.3.1-Exact-Official-Source
-          path: |
-            SNRF-V1.3.1-Exact-Official-Source.zip
-            snrf-v1.3.1/**
+          name: SNRF-V1.3.1-missing-regions-final
+          path: missing/*.mca
           if-no-files-found: error
           retention-days: 7
