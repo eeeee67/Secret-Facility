@@ -1,0 +1,57 @@
+name: Fetch Missing SNRF Regions
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch missing region files sequentially
+        run: |
+          set -euo pipefail
+          mkdir -p missing
+          while IFS=$'\t' read -r fid name; do
+            echo "Downloading $name"
+            for attempt in 1 2 3 4 5; do
+              rm -f "missing/$name"
+              if curl -fsSL --retry 2 --retry-delay 4 --max-time 180 \
+                -A 'Mozilla/5.0' \
+                "https://drive.usercontent.google.com/download?id=${fid}&export=download&confirm=t" \
+                -o "missing/${name}" \
+                && [ "$(stat -c%s "missing/${name}")" -gt 8192 ]; then
+                echo "OK $name $(stat -c%s "missing/${name}") bytes"
+                break
+              fi
+              echo "Retry $attempt for $name"
+              sleep 5
+            done
+            [ -s "missing/$name" ] || { echo "FAILED $name"; exit 1; }
+          done <<'EOF'
+1piT6bxzDe-4x_XM0CALXNN5tjx5XRT6f	r.-1.2.mca
+1yf9K247IiIQLvGgmsS-WKW-Mg4kUHZGq	r.-2.2.mca
+1P-Jzoh_h-6l7Z6WRPAnU2gSqXlbYOPaW	r.-3.2.mca
+1zRBoy2g4kLPO-d-7RP-UoxfqU_c_2Gix	r.0.2.mca
+1XPuXLfZsvfdtDxd_iHASmE3MI9ik5jO1	r.1.2.mca
+19GONJv4j82wy-zPpycYGvXAY93i14sdn	r.2.-1.mca
+1AkugcANPkNWxEznlcs5PuFANplIVPKvo	r.2.-2.mca
+1QXKgQXS6fj36NbaUU6Q36y3GuFS5qg5_	r.2.0.mca
+1nJAFoUMSaRHCRqN00wjy9sWFXReZwo33	r.2.1.mca
+16CFzof8kMH1xYV7Q6x6jR2dn37KZFgUo	r.2.2.mca
+EOF
+
+          echo '--- RESULT ---'
+          find missing -type f -printf '%f %s bytes\n' | sort
+
+      - name: Upload missing regions
+        uses: actions/upload-artifact@v4
+        with:
+          name: SNRF-V1.3.1-missing-regions
+          path: missing/**
+          if-no-files-found: error
+          retention-days: 7
