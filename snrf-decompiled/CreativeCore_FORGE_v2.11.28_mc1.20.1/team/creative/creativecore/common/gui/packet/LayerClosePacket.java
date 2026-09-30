@@ -1,0 +1,31 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  net.minecraft.world.entity.player.Player
+ */
+package team.creative.creativecore.common.gui.packet;
+
+import net.minecraft.world.entity.player.Player;
+import team.creative.creativecore.common.gui.integration.IGuiIntegratedParent;
+import team.creative.creativecore.common.gui.packet.LayerPacket;
+
+public class LayerClosePacket
+extends LayerPacket {
+    public int index;
+
+    public LayerClosePacket(int index) {
+        this.index = index;
+    }
+
+    public LayerClosePacket() {
+    }
+
+    @Override
+    public void execute(Player player, IGuiIntegratedParent container) {
+        if (container.getLayers().size() > this.index) {
+            container.closeLayer(this.index);
+        }
+    }
+}
+

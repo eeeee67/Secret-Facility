@@ -1,0 +1,10 @@
+Summary for /home/runner/work/Secret-Facility/Secret-Facility/Kiwi-1.20.1-Forge-11.8.20.jar
+Decompiled with CFR 0.152
+
+
+snownee.kiwi.build.KiwiAnnotationProcessor
+----------------------------
+
+process(java.util.Set<? extends javax.lang.model.element.TypeElement> javax.annotation.processing.RoundEnvironment )
+  Could not resolve type clashes
+  Unable to fully structure code

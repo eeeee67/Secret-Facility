@@ -1,0 +1,9 @@
+Summary for /home/runner/work/Secret-Facility/Secret-Facility/Steam_Rails-1.6.4+forge-mc1.20.1.jar
+Decompiled with CFR 0.152
+
+
+com.railwayteam.railways.util.CustomTrackOverlayRendering
+----------------------------
+
+prepareTrackOverlay(net.minecraft.world.level.BlockGetter net.minecraft.core.BlockPos net.minecraft.world.level.block.state.BlockState com.simibubi.create.content.trains.track.BezierTrackPointLocation net.minecraft.core.Direction$AxisDirection com.mojang.blaze3d.vertex.PoseStack com.jozufozu.flywheel.core.PartialModel )
+  Unable to fully structure code

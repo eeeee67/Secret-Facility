@@ -1,0 +1,618 @@
+{
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.252",
+  "uploaded_jars": [
+    {
+      "file": "CreativeCore_FORGE_v2.11.28_mc1.20.1.jar",
+      "mod_ids": [
+        "creativecore",
+        "forge",
+        "minecraft"
+      ],
+      "name": "CreativeCore",
+      "version": "2.11.28"
+    },
+    {
+      "file": "Kiwi-1.20.1-Forge-11.8.20.jar",
+      "mod_ids": [
+        "kiwi"
+      ],
+      "name": "Kiwi Library",
+      "version": "${file.jarVersion}"
+    },
+    {
+      "file": "LightingWand-1.20.1-Forge-8.1.0.jar",
+      "mod_ids": [
+        "lightingwand",
+        "kiwi"
+      ],
+      "name": "Lighting Wand",
+      "version": "${file.jarVersion}"
+    },
+    {
+      "file": "Shimmer-forge-1.20.1-0.2.4.jar",
+      "mod_ids": [
+        "shimmer",
+        "forge",
+        "minecraft"
+      ],
+      "name": "Shimmer",
+      "version": "1.20.1-0.2.4"
+    },
+    {
+      "file": "Steam_Rails-1.6.4+forge-mc1.20.1.jar",
+      "mod_ids": [
+        "railways",
+        "forge",
+        "minecraft",
+        "create",
+        "hexcasting",
+        "voicechat"
+      ],
+      "name": "Create: Steam 'n' Rails",
+      "version": "1.6.4+forge-mc1.20.1"
+    },
+    {
+      "file": "createaddition-1.20.1-1.2.3.jar",
+      "mod_ids": [
+        "createaddition",
+        "forge",
+        "create",
+        "flywheel",
+        "jei",
+        "computercraft",
+        "minecraft"
+      ],
+      "name": "Create Crafts & Additions",
+      "version": "${file.jarVersion}"
+    },
+    {
+      "file": "createdeco-2.0.2-1.20.1-forge.jar",
+      "mod_ids": [
+        "createdeco",
+        "forge",
+        "minecraft",
+        "create"
+      ],
+      "name": "Create Deco",
+      "version": "2.0.2-1.20.1-forge"
+    },
+    {
+      "file": "easy_npc_1.20.1-4.5.1.jar",
+      "mod_ids": [
+        "easy_npc",
+        "forge",
+        "minecraft",
+        "armourers_workshop"
+      ],
+      "name": "Easy NPC",
+      "version": "${file.jarVersion}"
+    },
+    {
+      "file": "ferritecore-6.0.1-forge.jar",
+      "mod_ids": [
+        "ferritecore",
+        "forge",
+        "minecraft"
+      ],
+      "name": "Ferrite Core",
+      "version": "${file.jarVersion}"
+    },
+    {
+      "file": "geckolib-forge-1.20.1-4.4.7.jar",
+      "mod_ids": [
+        "geckolib",
+        "forge",
+        "minecraft"
+      ],
+      "name": "GeckoLib 4",
+      "version": "4.4.7"
+    },
+    {
+      "file": "modernfix-forge-5.19.7+mc1.20.1.jar",
+      "mod_ids": [
+        "modernfix",
+        "forge",
+        "minecraft",
+        "jei"
+      ],
+      "name": "ModernFix",
+      "version": "5.19.7+mc1.20.1"
+    },
+    {
+      "file": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "mod_ids": [
+        "playeranimator",
+        "minecraft"
+      ],
+      "name": "Player Animator",
+      "version": "1.0.2-rc1+1.20"
+    }
+  ],
+  "resolved_files": [
+    {
+      "project_id": "LNytGWDc",
+      "slug": "create",
+      "title": "Create",
+      "version": "6.0.10+mc1.21.1",
+      "filename": "create-1.21.1-6.0.10.jar",
+      "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+      "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "role": "machinery",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "zIlxygxr",
+      "slug": "project-red-core",
+      "title": "Project Red Core",
+      "version": "4.23.0",
+      "filename": "ProjectRed-1.21.1-4.23.0-core.jar",
+      "sha1": "bcc5cb2a7b7fd9acae27280d32d8568369cc6880",
+      "sha512": "4880605241bfa4ae6c31cc2af2203ff58d9726a568a87f68f8b27f156d8427038098ca0c5bdc56ee8bdf1767723d7866e7312a9757489bd2f0a21a2be6ca51ff",
+      "url": "https://cdn.modrinth.com/data/zIlxygxr/versions/RueNBgM9/ProjectRed-1.21.1-4.23.0-core.jar",
+      "role": "logic",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "3JruZJb0",
+      "slug": "project-red-integration",
+      "title": "Project Red Integration",
+      "version": "4.23.0",
+      "filename": "ProjectRed-1.21.1-4.23.0-integration.jar",
+      "sha1": "ddaa7d72e9433a215da18f1272627b5eaf5decd6",
+      "sha512": "490c2e15e3283b21541252f54e66e52271002c35c3ea1b70099081c4bd7058fddb05aa13bdd9fd4ae90850df2f53d2399fa947d7e08b421391120ba3b8f82006",
+      "url": "https://cdn.modrinth.com/data/3JruZJb0/versions/iM7enYpN/ProjectRed-1.21.1-4.23.0-integration.jar",
+      "role": "logic",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "dXmH4rEw",
+      "slug": "project-red-transmission",
+      "title": "Project Red Transmission",
+      "version": "4.23.0",
+      "filename": "ProjectRed-1.21.1-4.23.0-transmission.jar",
+      "sha1": "107c31ebf56db13150a29f63a6816cc6c7167ffc",
+      "sha512": "e5911856eb2e4f4604a47e5bb7b37733171a5889a183e5b72b45c0d1fd9e8edbbae63419d2c07a3d4817c46ee93ad6c3f03fc8deaa642d2bb23d1487fd32edf9",
+      "url": "https://cdn.modrinth.com/data/dXmH4rEw/versions/YCCf1wi9/ProjectRed-1.21.1-4.23.0-transmission.jar",
+      "role": "wiring",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "fn5zBLFv",
+      "slug": "project-red-expansion",
+      "title": "Project Red Expansion",
+      "version": "4.23.0",
+      "filename": "ProjectRed-1.21.1-4.23.0-expansion.jar",
+      "sha1": "751480739e68de63a328f2f82bab5a89a79562ad",
+      "sha512": "58c8837b516f35ccafce3f771d03a784d093477ccbdc40f7b50655e90ec10d28381ced2cc4e35965ed872c905d77eca33431a8d4c8435f3670ad60e65631353b",
+      "url": "https://cdn.modrinth.com/data/fn5zBLFv/versions/jZQk7LId/ProjectRed-1.21.1-4.23.0-expansion.jar",
+      "role": "machines",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "5H1VMCiY",
+      "slug": "project-red-fabrication",
+      "title": "Project Red Fabrication",
+      "version": "4.23.0",
+      "filename": "ProjectRed-1.21.1-4.23.0-fabrication.jar",
+      "sha1": "5b424bcf3d7912dd4700989abc0964d7015ed226",
+      "sha512": "198adcba4bd9ddb9feb1c0470bf0d2d3bc468a2cc4a11ac339917d37c6e6d433575de2e398494c7ec56313689467a09a6aa514c510b02a7111a1dcaa5511a206",
+      "url": "https://cdn.modrinth.com/data/5H1VMCiY/versions/XSc1rVMC/ProjectRed-1.21.1-4.23.0-fabrication.jar",
+      "role": "circuits",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "hhraLneG",
+      "slug": "additional-redstone",
+      "title": "Additional Redstone",
+      "version": "1.21.1-1.2.3-NeoForge",
+      "filename": "additionalredstone-neoforge-1.21.1-1.2.3.jar",
+      "sha1": "c7f5eed604e61f6f8cc68923efef4531c6674a20",
+      "sha512": "e95fb8a76d36d17505d146a73c5a41fa9de114dce4793e5fa6e32074812c75cea40b0099c57c69ded988266eb3c2638dfa568737f6fa9ee9812ac6064402c11f",
+      "url": "https://cdn.modrinth.com/data/hhraLneG/versions/YSLXUrTe/additionalredstone-neoforge-1.21.1-1.2.3.jar",
+      "role": "redstone",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "gu7yAYhd",
+      "slug": "cc-tweaked",
+      "title": "CC: Tweaked",
+      "version": "1.120.2",
+      "filename": "cc-tweaked-1.21.1-forge-1.120.2.jar",
+      "sha1": "f35d4f636c2eb1b30c5d3f5c08e110c6acb8e02f",
+      "sha512": "009fcf48b7d123018a61b2c55f0fede7dd1f6a6325226bf9cc926342185ca8a7e059e13662816d24595aac243abf622b682583631cfe42c3757505b2e864ff73",
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/1ewzHZYg/cc-tweaked-1.21.1-forge-1.120.2.jar",
+      "role": "computers",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "fXt291FO",
+      "slug": "cccbridge",
+      "title": "CC:C Bridge",
+      "version": "1.7.3",
+      "filename": "cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
+      "sha1": "2f0df007d6ed849266a505f0854ab07f55a58b41",
+      "sha512": "bcface30c088371b080ad998a521968d921b814a5d293492e9c5f37ed29630610bbaeb18f3aeaa93d48b2f2c54cd2a21a62130cfab97ce52031218ad7f415a45",
+      "url": "https://cdn.modrinth.com/data/fXt291FO/versions/MKK6cYI5/cccbridge-mc1.21.1-v1.7.3-neoforge.jar",
+      "role": "integration",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "5w3bfUpL",
+      "slug": "powerstones",
+      "title": "PowerStones",
+      "version": "4.0.0+1.21.1-neoforge",
+      "filename": "powerstones-4.0.0+1.21.1-neoforge.jar",
+      "sha1": "c7c56c0b0d94c9d7e1f00dbd05b6db8ccce58e13",
+      "sha512": "537beb69f74b49c9fa6a1e7d4cdfd36e924a8334b2a022ba80644ea854606f023f6963384c9ca70d805803b092528bbeed34ca058da73ba2e2da180c4f911749",
+      "url": "https://cdn.modrinth.com/data/5w3bfUpL/versions/4Gb3234p/powerstones-4.0.0%2B1.21.1-neoforge.jar",
+      "role": "wireless",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "xUAwyqU0",
+      "slug": "create-proximity",
+      "title": "Create: Proximity",
+      "version": "2.0.0",
+      "filename": "createproximity-neoforge-2.0.0+mc1.21.1.jar",
+      "sha1": "b268787f9978d99dc92fa2fc929dec29db91eb26",
+      "sha512": "2d524dc533c2a3590f8d34797fc12f973f190248ee44f37341dc84144538d69b4152a67f08956aef0c70396d932bfc52795fba7b3b66298f9b196ee55588fcf4",
+      "url": "https://cdn.modrinth.com/data/xUAwyqU0/versions/ZroFLPi3/createproximity-neoforge-2.0.0%2Bmc1.21.1.jar",
+      "role": "sensors",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "M7oUJA5e",
+      "slug": "better-elevators-mod",
+      "title": "Better Elevators Mod",
+      "version": "V0.3",
+      "filename": "betterelevatorsmod-0.3.jar",
+      "sha1": "d55ab06d98eed9d1ae2bd0e476935acac0d864b3",
+      "sha512": "7d480d0d66254b1e166b7612db4aacf675794bd5f8cd0d9a4f22491f4b68a2b0a8500e779156b08869995841a33aba1cac561b88bb8604be05a3f07e90da9069",
+      "url": "https://cdn.modrinth.com/data/M7oUJA5e/versions/nhxDTZl3/betterelevatorsmod-0.3.jar",
+      "role": "elevators",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "SWydHAk8",
+      "slug": "create-addon-info-display",
+      "title": "Create addon: Info Display",
+      "version": "1.0",
+      "filename": "InfoDisplay-1.0 Neoforge 1.21.1.jar",
+      "sha1": "b1b3f393a8d6d2bbaf233caf703e426fe8b72b43",
+      "sha512": "d5d7252fdedc8f787491f41326b3392da160d0349bd7a18c40624a3627f5a81435d84ebe5046d9fdc4325e0dd10f520d50bab5f8c481b24889b2333c41accbca",
+      "url": "https://cdn.modrinth.com/data/SWydHAk8/versions/U2Hrysoq/InfoDisplay-1.0%20Neoforge%201.21.1.jar",
+      "role": "displays",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "nkejjCoT",
+      "slug": "create-microcontrollers",
+      "title": "Create Microcontrollers",
+      "version": "1.0.3",
+      "filename": "computermod-1.0.3.jar",
+      "sha1": "c931d5d139c563bfc96e9f55772e1e3b948e1624",
+      "sha512": "8db98aefb8a228cc5677dbbbfc6cc7cbefd386464cb646c0a973b2af13467e0cc2036da075534d829534add6ad3db7a7894d002e25fff212d124bcef33433552",
+      "url": "https://cdn.modrinth.com/data/nkejjCoT/versions/8LeuF7ZC/computermod-1.0.3.jar",
+      "role": "programmable-machinery",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "v8jzRtAt",
+      "slug": "security-craft",
+      "title": "SecurityCraft",
+      "version": "v1.10.2.1",
+      "filename": "[1.21.1] SecurityCraft v1.10.2.1.jar",
+      "sha1": "8760079e80039f982f1a92d3ee9d60a2bcab3251",
+      "sha512": "5dcd5a43fd3086d15e1d00cdcdd6e305aece216d769466a809ca77044ec22a799a519504845ffd6fdfd95e632b050e9dbc5e32c918fd88ce3e0e240b587a6b4f",
+      "url": "https://cdn.modrinth.com/data/v8jzRtAt/versions/X9nq0PvS/%5B1.21.1%5D%20SecurityCraft%20v1.10.2.1.jar",
+      "role": "security",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "rQaI1dyQ",
+      "slug": "philipps-alarm-mod",
+      "title": "PAM | Philipp\u00b4s Alarm Mod",
+      "version": "2.1.0",
+      "filename": "philipps_alarm_mod-2.1.0-neoforge-1.21.1.jar",
+      "sha1": "2b9993e2af1f61c5f47a7db9d33ae39d3e580410",
+      "sha512": "031bc0d9e063ca0adae34e3800b6c974c0f7829f1b1ba7ebdc9b5a6a01bf35a7a066b8e666fed0fd9e80a7fe36744ece7ba9080fa207ad62e4ac426998c91b26",
+      "url": "https://cdn.modrinth.com/data/rQaI1dyQ/versions/LV5ck5oj/philipps_alarm_mod-2.1.0-neoforge-1.21.1.jar",
+      "role": "alarms",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "u6dRKJwZ",
+      "slug": "jei",
+      "title": "Just Enough Items (JEI)",
+      "version": "19.51.0.418",
+      "filename": "jei-1.21.1-neoforge-19.51.0.418.jar",
+      "sha1": "d19552586f686eae4ef5e7199f31604d1d3cfca7",
+      "sha512": "a6ca3abc3080f6f41033a77cb955fefe9f9ebae795c33546227f555b2d31e8d4131cc705126d14a3fbabb31097fc0e876dc0bbeb05ad907a1b796f21e57527bf",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/ufHUqt9b/jei-1.21.1-neoforge-19.51.0.418.jar",
+      "role": "recipes",
+      "source": "base-stack",
+      "kind": "mod"
+    },
+    {
+      "project_id": "zWGaDF2x",
+      "slug": "moar-redstone",
+      "title": "Moar Redstone",
+      "version": "2.4.0",
+      "filename": "WASD Moar Redstone V2.4.0 MC_1.21.zip",
+      "sha1": "3ea0bb3838ccc1a33878737c6906edabf862e095",
+      "sha512": "95b87040a6563563acd1f787848485b4f47384e3e6cd3532e555fafaa9301ef152c4ac902e75f02f1378b6c48296ce518a195e0863ebc7fd1efdf82307b27b2a",
+      "url": "https://cdn.modrinth.com/data/zWGaDF2x/versions/L8RQDi7a/WASD%20Moar%20Redstone%20V2.4.0%20MC_1.21.zip",
+      "role": "wireless redstone / sensors / timers",
+      "source": "base-stack",
+      "kind": "datapack"
+    },
+    {
+      "project_id": "OsZiaDHq",
+      "slug": "creativecore",
+      "title": "CreativeCore",
+      "version": "2.13.50",
+      "filename": "CreativeCore_NEOFORGE_v2.13.50_mc1.21.1.jar",
+      "sha1": "2083a79b52c2cbd6dd171ff1ce4e85c9f4c9b86b",
+      "sha512": "2780c9f5ab406ef29ae274b4134a5f1922f2efb1d7f44d747d977a3a39948e6e6d893b89c92e1b072061199279526a5e92c9d6a623fcec98b6ffde92f457e35e",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/v1GIKf4i/CreativeCore_NEOFORGE_v2.13.50_mc1.21.1.jar",
+      "role": "CreativeCore",
+      "source": "CreativeCore_FORGE_v2.11.28_mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "ohNO6lps",
+      "slug": "forge-config-api-port",
+      "title": "Forge Config API Port",
+      "version": "v21.1.6-1.21.1-NeoForge",
+      "filename": "ForgeConfigAPIPort-v21.1.6-1.21.1-NeoForge.jar",
+      "sha1": "14f2dd9f43254b8c06af04b6f0c8ae5192f658b5",
+      "sha512": "902825abb4e46c070d12a1197af640894eb45ac29bfe5547162d6d3fc1a24fad9bb59dd4f06874690518bf1425ecffcb754feea9aed28d1f689cf9f53a339676",
+      "url": "https://cdn.modrinth.com/data/ohNO6lps/versions/tWlsPKJI/ForgeConfigAPIPort-v21.1.6-1.21.1-NeoForge.jar",
+      "role": "CreativeCore",
+      "source": "CreativeCore_FORGE_v2.11.28_mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "XKPAmI6u",
+      "slug": "minecraft-transit-railway",
+      "title": "Minecraft Transit Railway",
+      "version": "NEOFORGE-4.1.0-beta.2+1.21.1",
+      "filename": "MTR-neoforge-4.1.0-beta.2+1.21.1.jar",
+      "sha1": "3c25af1f04b5a9178bafa505ffc2fd265525e60d",
+      "sha512": "95a8bfd933a058b4f290bd51567f8fee3d3b797aadfe2132d1276cecdf5d1987c72d79dba6663e9f3481008ca0e8463777b9e4387f72e36ffee411982a6142ec",
+      "url": "https://cdn.modrinth.com/data/XKPAmI6u/versions/9SDO8rYc/MTR-neoforge-4.1.0-beta.2%2B1.21.1.jar",
+      "role": "CreativeCore",
+      "source": "CreativeCore_FORGE_v2.11.28_mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "ufdDoWPd",
+      "slug": "kiwi",
+      "title": "Kiwi \ud83e\udd5d",
+      "version": "15.8.7+neoforge",
+      "filename": "Kiwi-1.21.1-NeoForge-15.8.7.jar",
+      "sha1": "d5c1d9f814bf146459f6e5e169c744c3e5bc184e",
+      "sha512": "d01c347febcb3d77bbfd2f44f38a80afbf4cf0b72a2aaa5d1875a38cbcd78be5a263fae4f63685256ea29c5f5f5d0f1c46892e2c78c4c1204863415dec9f4151",
+      "url": "https://cdn.modrinth.com/data/ufdDoWPd/versions/tfwJWC8g/Kiwi-1.21.1-NeoForge-15.8.7.jar",
+      "role": "Kiwi Library",
+      "source": "Kiwi-1.20.1-Forge-11.8.20.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "lak1V0eP",
+      "slug": "lighting-wand",
+      "title": "Lighting Wand \ud83c\udf1f",
+      "version": "9.0.3+neoforge",
+      "filename": "LightingWand-1.21.1-NeoForge-9.0.3.jar",
+      "sha1": "dda3a1d9ad5e468e2f0071e46495c012d9c12149",
+      "sha512": "3dadfa145b36e137ce1b8988d77b233f0eb187dcd2452ce3ca141539155e586a8fea120006336921ab351d2c60e0f253280385b775c65fa178a110f251b4e0c1",
+      "url": "https://cdn.modrinth.com/data/lak1V0eP/versions/NSFmUuxQ/LightingWand-1.21.1-NeoForge-9.0.3.jar",
+      "role": "Lighting Wand",
+      "source": "LightingWand-1.20.1-Forge-8.1.0.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "Dq3STxps",
+      "slug": "create-railways-navigator",
+      "title": "Create Railways Navigator",
+      "version": "1.21.1-beta-0.10.0-C6",
+      "filename": "createrailwaysnavigator-neoforge-1.21.1-beta-0.10.0-C6.jar",
+      "sha1": "bf0ff70b421fb6fdb899f21e8e2899bbc9bd5e33",
+      "sha512": "70a0894de0393c9235b875c2e757d1ea3192e4e66fb69d99d19108f8670c381d2dfb85de5393c9e8bcccfe547134765c81b9a1261c5723dedf1da50786ac5bd3",
+      "url": "https://cdn.modrinth.com/data/Dq3STxps/versions/rlsRwxq3/createrailwaysnavigator-neoforge-1.21.1-beta-0.10.0-C6.jar",
+      "role": "Create: Steam 'n' Rails",
+      "source": "Steam_Rails-1.6.4+forge-mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "pXVLNcw1",
+      "slug": "fishcasting",
+      "title": "Fishcasting",
+      "version": "0.2.15",
+      "filename": "fishcasting-0.2.15-neoforge-1.21.1.jar",
+      "sha1": "f3d901b6df58cd2dc0d3c343324173bacfe97012",
+      "sha512": "c4c8b1c738a6ac9a764ec77125acea6f119251137ec85764ab71e0e94221d446f2eeb28ce9de8c1aba600edbbc583f7237c1bf59c596970791b2bfb4460ba387",
+      "url": "https://cdn.modrinth.com/data/pXVLNcw1/versions/akT2PuKJ/fishcasting-0.2.15-neoforge-1.21.1.jar",
+      "role": "Create: Steam 'n' Rails",
+      "source": "Steam_Rails-1.6.4+forge-mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "oKmFIgOU",
+      "slug": "voicechatprofiles",
+      "title": "VoiceChatProfiles",
+      "version": "1.0.1+1.21.1-neoforge",
+      "filename": "voicechatprofiles-neoforge-1.21.1-1.0.1.jar",
+      "sha1": "cc631a65a03b0b31b119c9b27b57df2e115d8903",
+      "sha512": "7c370e3095c5a98559cf69bf0aeb03950170db25f6ad6a638353d8ff79fc2ba6808d82af6ac11c76baead3dc11001bb7f9b1beb16fa31e11be4eb0986f9e91b2",
+      "url": "https://cdn.modrinth.com/data/oKmFIgOU/versions/paGSFSRO/voicechatprofiles-neoforge-1.21.1-1.0.1.jar",
+      "role": "Create: Steam 'n' Rails",
+      "source": "Steam_Rails-1.6.4+forge-mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "kU1G12Nn",
+      "slug": "createaddition",
+      "title": "Create Crafts & Additions",
+      "version": "neoforge-1.21.1-1.6.0",
+      "filename": "createaddition-1.6.0.jar",
+      "sha1": "87b539d41ed238e98b26c607c0c81a973323147e",
+      "sha512": "e3a31eefb15d37bd1a2ba9012d0c00ec92f7c9e57b7a35c993676ea0cc85ba4f35a055a9f98d57636f24a0562d6da18b4e90713f4f46d47959666a097a6a5cea",
+      "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/qPr8V4G2/createaddition-1.6.0.jar",
+      "role": "Create Crafts & Additions",
+      "source": "createaddition-1.20.1-1.2.3.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "sMvUb4Rb",
+      "slug": "create-deco",
+      "title": "Create Deco",
+      "version": "2.1.3",
+      "filename": "createdeco-2.1.3.jar",
+      "sha1": "93d9eff58b46c6953e907d071e6be4e3ce07be38",
+      "sha512": "c536662f9d47ad57a37419165ded14835b23ad6c3e82a920298ecd7ee074244b0b6062ef9cc7ea4501ddd35919a840faccd7fc64e43eb8df31e12076681c3c0d",
+      "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/qrcMVoBD/createdeco-2.1.3.jar",
+      "role": "Create Deco",
+      "source": "createdeco-2.0.2-1.20.1-forge.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "CgGEe1h3",
+      "slug": "easy-npc",
+      "title": "Easy NPC",
+      "version": "7.13.0",
+      "filename": "easy_npc_bundle-neoforge-1.21.1-7.13.0.jar",
+      "sha1": "170adb6a2120b962757b37835348c4e2b8b490d4",
+      "sha512": "80bd240301b0e96e8a0108cf8a6a63dcf51ad6f73c760eca54b6eae1cfbef272edb11d36f1e5a0aae60961f66d2c3dd85fa9e8a48ce11aa9a0251fe0cde8052b",
+      "url": "https://cdn.modrinth.com/data/CgGEe1h3/versions/2SKEj9HG/easy_npc_bundle-neoforge-1.21.1-7.13.0.jar",
+      "role": "Easy NPC",
+      "source": "easy_npc_1.20.1-4.5.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "uXXizFIs",
+      "slug": "ferrite-core",
+      "title": "FerriteCore",
+      "version": "7.0.3-neoforge",
+      "filename": "ferritecore-7.0.3-neoforge.jar",
+      "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+      "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+      "role": "Ferrite Core",
+      "source": "ferritecore-6.0.1-forge.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "8BmcQJ2H",
+      "slug": "geckolib",
+      "title": "Geckolib",
+      "version": "4.9.3",
+      "filename": "geckolib-neoforge-1.21.1-4.9.3.jar",
+      "sha1": "5cfe835472a5c5457ae9ac192d9d7b317454d5ac",
+      "sha512": "8dfa5f8c57224a5e34e5098367ea9819ca6dc9c11357cd3062c16da3455c8bd1a483098af7383debc4b9ce8e4d7ab3fdc799b415644eb829da83eb72a7335dfd",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/Grwn5rUB/geckolib-neoforge-1.21.1-4.9.3.jar",
+      "role": "GeckoLib 4",
+      "source": "geckolib-forge-1.20.1-4.4.7.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "nmDcB62a",
+      "slug": "modernfix",
+      "title": "ModernFix",
+      "version": "5.27.24+mc1.21.1",
+      "filename": "modernfix-neoforge-5.27.24+mc1.21.1.jar",
+      "sha1": "1fe7f8b4176e86507cc8ed5460b6acdd3dac5529",
+      "sha512": "da13fa15b2c96a74a7d5f8ea94ea404c96237b97d52c9a77e7e34ac918d28c40760a68cf3897691b317d5119ab9b85035142c3624108b13dda3516c340b96131",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/5HLHxQ2F/modernfix-neoforge-5.27.24%2Bmc1.21.1.jar",
+      "role": "ModernFix",
+      "source": "modernfix-forge-5.19.7+mc1.20.1.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "gedNE4y2",
+      "slug": "playeranimator",
+      "title": "playerAnimator",
+      "version": "2.0.4+1.21.1-forge",
+      "filename": "player-animation-lib-forge-2.0.4+1.21.1.jar",
+      "sha1": "05be8ddcc78532b9a5520c718edc6c971cd0057c",
+      "sha512": "fc00450fb6c95ec1779021bdc726122dacb5915c6baddaacc981cd221b01b8db35f2a0dfde5d6fa6766d877266dc82f58854f571ea53cc5c4d468b80e1548a5f",
+      "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/HJZB6bmA/player-animation-lib-forge-2.0.4%2B1.21.1.jar",
+      "role": "Player Animator",
+      "source": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "kind": "mod"
+    },
+    {
+      "project_id": "die1AF7i",
+      "slug": "tide",
+      "title": "Tide 2",
+      "version": "2.1.1",
+      "filename": "tide-neoforge-1.21.1-2.1.1.jar",
+      "sha1": "6916fb787c0c3da859166b57a9aaac287d7ed144",
+      "sha512": "a6ee50e7b1a31e3d12641827ada1816da08c6185ca6447a23c7f90bf4964c022c8dafd8d9df865b4c2368365b21114d326bd5eabde1c76392123d3e9b4b6111f",
+      "url": "https://cdn.modrinth.com/data/die1AF7i/versions/1ki6UyqV/tide-neoforge-1.21.1-2.1.1.jar",
+      "role": "Tide 2",
+      "source": "dependency of fishcasting",
+      "kind": "mod"
+    }
+  ],
+  "unresolved": [
+    {
+      "query": "Create: Completely Create",
+      "project": "Create: Completely Create",
+      "kind": "datapack",
+      "source": "base-stack",
+      "reason": "Compatible version has no downloadable primary file"
+    },
+    {
+      "query": "shimmer",
+      "project": "Shimmer",
+      "kind": "mod",
+      "source": "Shimmer-forge-1.20.1-0.2.4.jar",
+      "reason": "No compatible 1.21.1 build"
+    },
+    {
+      "query": "flywheel",
+      "project": "Flywheel (Legacy)",
+      "kind": "mod",
+      "source": "createaddition-1.20.1-1.2.3.jar",
+      "reason": "No compatible 1.21.1 build"
+    },
+    {
+      "query": "computercraft",
+      "project": "ComputerCraft",
+      "kind": "mod",
+      "source": "createaddition-1.20.1-1.2.3.jar",
+      "reason": "No compatible 1.21.1 build"
+    }
+  ],
+  "local_packs": [
+    {
+      "kind": "resourcepack",
+      "source": "resources.zip"
+    }
+  ],
+  "notes": [
+    "Uploaded SNRF 1.20.1 Forge JARs are source material only; the output downloads 1.21.1 NeoForge builds when available.",
+    "Required Modrinth dependencies are followed recursively and deduplicated by project.",
+    "Datapacks are kept separate because their final install location depends on the eventual world save.",
+    "Full decompilation is optional and remains in the workflow artifact instead of the Git repository."
+  ]
+}

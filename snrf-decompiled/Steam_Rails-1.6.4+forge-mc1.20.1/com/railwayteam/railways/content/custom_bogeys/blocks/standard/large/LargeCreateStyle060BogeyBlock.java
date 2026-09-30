@@ -1,0 +1,33 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.simibubi.create.content.trains.bogey.BogeySizes
+ *  net.minecraft.world.level.block.state.BlockBehaviour$Properties
+ *  net.minecraft.world.phys.Vec3
+ */
+package com.railwayteam.railways.content.custom_bogeys.blocks.standard.large;
+
+import com.railwayteam.railways.content.custom_bogeys.blocks.base.size.LargeBogeyBlock;
+import com.railwayteam.railways.registry.CRBogeyStyles;
+import com.simibubi.create.content.trains.bogey.BogeySizes;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.phys.Vec3;
+
+public class LargeCreateStyle060BogeyBlock
+extends LargeBogeyBlock {
+    public LargeCreateStyle060BogeyBlock(BlockBehaviour.Properties props) {
+        super(props, CRBogeyStyles.LARGE_CREATE_STYLED_0_6_0, BogeySizes.LARGE);
+    }
+
+    @Override
+    public Vec3 getConnectorAnchorOffset() {
+        return new Vec3(0.0, 0.21875, 2.6875);
+    }
+
+    @Override
+    public double getWheelPointSpacing() {
+        return 2.0;
+    }
+}
+

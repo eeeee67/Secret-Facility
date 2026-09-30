@@ -1,0 +1,34 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.serialization.Codec
+ *  com.mojang.serialization.MapCodec
+ */
+package snownee.kiwi.customization.block.loader;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import java.util.Optional;
+import java.util.function.Function;
+import snownee.kiwi.AbstractModule;
+import snownee.kiwi.KiwiGO;
+import snownee.kiwi.KiwiModule;
+import snownee.kiwi.customization.block.loader.BuiltInBlockTemplate;
+import snownee.kiwi.customization.block.loader.KBlockTemplate;
+import snownee.kiwi.customization.block.loader.KMaterial;
+import snownee.kiwi.customization.block.loader.SimpleBlockTemplate;
+
+@KiwiModule(value="block_templates")
+public class KBlockTemplates
+extends AbstractModule {
+    @KiwiModule.Name(value="minecraft:simple")
+    public static final KiwiGO<KBlockTemplate.Type<SimpleBlockTemplate>> SIMPLE = KBlockTemplates.register(SimpleBlockTemplate::directCodec);
+    @KiwiModule.Name(value="minecraft:built_in")
+    public static final KiwiGO<KBlockTemplate.Type<BuiltInBlockTemplate>> BUILT_IN = KBlockTemplates.register(BuiltInBlockTemplate::directCodec);
+
+    private static <T extends KBlockTemplate> KiwiGO<KBlockTemplate.Type<T>> register(Function<MapCodec<Optional<KMaterial>>, Codec<T>> codec) {
+        return KBlockTemplates.go(() -> new KBlockTemplate.Type(codec));
+    }
+}
+

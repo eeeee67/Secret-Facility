@@ -1,0 +1,29 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.simibubi.create.AllMovementBehaviours
+ *  com.simibubi.create.content.contraptions.behaviour.MovementBehaviour
+ *  net.minecraft.resources.ResourceLocation
+ *  net.minecraft.world.level.block.Block
+ */
+package com.railwayteam.railways.registry;
+
+import com.simibubi.create.AllMovementBehaviours;
+import com.simibubi.create.content.contraptions.behaviour.MovementBehaviour;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+
+public class CRMovementBehaviours {
+    public static void register() {
+    }
+
+    private static void add(Block block, MovementBehaviour behaviour) {
+        AllMovementBehaviours.registerBehaviour((Block)block, (MovementBehaviour)behaviour);
+    }
+
+    private static void add(ResourceLocation block, MovementBehaviour behaviour) {
+        AllMovementBehaviours.registerBehaviour((ResourceLocation)block, (MovementBehaviour)behaviour);
+    }
+}
+

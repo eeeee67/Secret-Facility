@@ -1,0 +1,90 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.simibubi.create.Create
+ *  com.simibubi.create.content.trains.track.TrackBlock
+ *  com.simibubi.create.content.trains.track.TrackMaterial
+ *  com.simibubi.create.content.trains.track.TrackShape
+ *  com.tterrag.registrate.providers.DataGenContext
+ *  com.tterrag.registrate.providers.RegistrateBlockstateProvider
+ *  net.minecraft.world.level.block.Block
+ *  net.minecraft.world.level.block.state.BlockState
+ *  net.minecraft.world.level.block.state.properties.Property
+ *  net.minecraftforge.client.model.generators.BlockModelBuilder
+ *  net.minecraftforge.client.model.generators.ModelFile
+ */
+package com.railwayteam.railways.content.custom_tracks.forge;
+
+import com.railwayteam.railways.Railways;
+import com.railwayteam.railways.content.custom_tracks.CustomTrackBlockStateGenerator;
+import com.simibubi.create.Create;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackShape;
+import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import java.util.HashMap;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraftforge.client.model.generators.BlockModelBuilder;
+import net.minecraftforge.client.model.generators.ModelFile;
+
+public class CustomTrackBlockStateGeneratorImpl
+extends CustomTrackBlockStateGenerator {
+    public static CustomTrackBlockStateGenerator create() {
+        return new CustomTrackBlockStateGeneratorImpl();
+    }
+
+    public <T extends Block> ModelFile getModel(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider prov, BlockState state) {
+        TrackShape value = (TrackShape)state.m_61143_((Property)TrackBlock.SHAPE);
+        TrackMaterial material = ((TrackBlock)ctx.getEntry()).getMaterial();
+        if (value == TrackShape.NONE) {
+            return prov.models().getExistingFile(prov.mcLoc("block/air"));
+        }
+        String prefix = "block/track/" + material.resourceName() + "/";
+        HashMap<String, String> textureMap = new HashMap<String, String>();
+        switch (value) {
+            case TE: 
+            case TN: 
+            case TS: 
+            case TW: {
+                textureMap.put("1", "portal_track_");
+                textureMap.put("2", "portal_track_mip_");
+                textureMap.put("3", "standard_track_");
+                break;
+            }
+            case AE: 
+            case AW: 
+            case AN: 
+            case AS: {
+                textureMap.put("0", "standard_track_");
+                textureMap.put("1", "standard_track_mip_");
+                break;
+            }
+            case CR_O: 
+            case XO: 
+            case ZO: {
+                textureMap.put("1", "standard_track_");
+                textureMap.put("2", "standard_track_mip_");
+                textureMap.put("3", "standard_track_crossing_");
+                break;
+            }
+            default: {
+                textureMap.put("0", "standard_track_");
+                textureMap.put("1", "standard_track_mip_");
+                textureMap.put("2", "standard_track_crossing_");
+            }
+        }
+        BlockModelBuilder builder = (BlockModelBuilder)((BlockModelBuilder)prov.models().withExistingParent(prefix + value.getModel(), Create.asResource((String)("block/track/" + value.getModel())))).texture("particle", material.particle);
+        for (String k : textureMap.keySet()) {
+            builder = (BlockModelBuilder)builder.texture(k, Railways.asResource(prefix + (String)textureMap.get(k) + material.resourceName()));
+        }
+        for (String k : new String[]{"segment_left", "segment_right", "tie"}) {
+            ((BlockModelBuilder)((BlockModelBuilder)((BlockModelBuilder)prov.models().withExistingParent(prefix + k, Create.asResource((String)("block/track/" + k)))).texture("0", prefix + "standard_track_" + material.resourceName())).texture("1", prefix + "standard_track_mip_" + material.resourceName())).texture("particle", material.particle);
+        }
+        return builder;
+    }
+}
+

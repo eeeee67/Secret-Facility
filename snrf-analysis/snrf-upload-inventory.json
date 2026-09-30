@@ -1,0 +1,128 @@
+[
+  {
+    "file": "CreativeCore_FORGE_v2.11.28_mc1.20.1.jar",
+    "mod_ids": [
+      "creativecore",
+      "forge",
+      "minecraft"
+    ],
+    "name": "CreativeCore",
+    "version": "2.11.28"
+  },
+  {
+    "file": "Kiwi-1.20.1-Forge-11.8.20.jar",
+    "mod_ids": [
+      "kiwi"
+    ],
+    "name": "Kiwi Library",
+    "version": "${file.jarVersion}"
+  },
+  {
+    "file": "LightingWand-1.20.1-Forge-8.1.0.jar",
+    "mod_ids": [
+      "lightingwand",
+      "kiwi"
+    ],
+    "name": "Lighting Wand",
+    "version": "${file.jarVersion}"
+  },
+  {
+    "file": "Shimmer-forge-1.20.1-0.2.4.jar",
+    "mod_ids": [
+      "shimmer",
+      "forge",
+      "minecraft"
+    ],
+    "name": "Shimmer",
+    "version": "1.20.1-0.2.4"
+  },
+  {
+    "file": "Steam_Rails-1.6.4+forge-mc1.20.1.jar",
+    "mod_ids": [
+      "railways",
+      "forge",
+      "minecraft",
+      "create",
+      "hexcasting",
+      "voicechat"
+    ],
+    "name": "Create: Steam 'n' Rails",
+    "version": "1.6.4+forge-mc1.20.1"
+  },
+  {
+    "file": "createaddition-1.20.1-1.2.3.jar",
+    "mod_ids": [
+      "createaddition",
+      "forge",
+      "create",
+      "flywheel",
+      "jei",
+      "computercraft",
+      "minecraft"
+    ],
+    "name": "Create Crafts & Additions",
+    "version": "${file.jarVersion}"
+  },
+  {
+    "file": "createdeco-2.0.2-1.20.1-forge.jar",
+    "mod_ids": [
+      "createdeco",
+      "forge",
+      "minecraft",
+      "create"
+    ],
+    "name": "Create Deco",
+    "version": "2.0.2-1.20.1-forge"
+  },
+  {
+    "file": "easy_npc_1.20.1-4.5.1.jar",
+    "mod_ids": [
+      "easy_npc",
+      "forge",
+      "minecraft",
+      "armourers_workshop"
+    ],
+    "name": "Easy NPC",
+    "version": "${file.jarVersion}"
+  },
+  {
+    "file": "ferritecore-6.0.1-forge.jar",
+    "mod_ids": [
+      "ferritecore",
+      "forge",
+      "minecraft"
+    ],
+    "name": "Ferrite Core",
+    "version": "${file.jarVersion}"
+  },
+  {
+    "file": "geckolib-forge-1.20.1-4.4.7.jar",
+    "mod_ids": [
+      "geckolib",
+      "forge",
+      "minecraft"
+    ],
+    "name": "GeckoLib 4",
+    "version": "4.4.7"
+  },
+  {
+    "file": "modernfix-forge-5.19.7+mc1.20.1.jar",
+    "mod_ids": [
+      "modernfix",
+      "forge",
+      "minecraft",
+      "jei"
+    ],
+    "name": "ModernFix",
+    "version": "5.19.7+mc1.20.1"
+  },
+  {
+    "file": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+    "mod_ids": [
+      "playeranimator",
+      "minecraft"
+    ],
+    "name": "Player Animator",
+    "version": "1.0.2-rc1+1.20"
+  }
+]

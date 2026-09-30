@@ -1,0 +1,20 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package snownee.kiwi.shadowed.org.yaml.snakeyaml.constructor;
+
+import snownee.kiwi.shadowed.org.yaml.snakeyaml.constructor.Construct;
+import snownee.kiwi.shadowed.org.yaml.snakeyaml.error.YAMLException;
+import snownee.kiwi.shadowed.org.yaml.snakeyaml.nodes.Node;
+
+public abstract class AbstractConstruct
+implements Construct {
+    @Override
+    public void construct2ndStep(Node node, Object data) {
+        if (node.isTwoStepsConstruction()) {
+            throw new IllegalStateException("Not Implemented in " + this.getClass().getName());
+        }
+        throw new YAMLException("Unexpected recursive structure for Node: " + node);
+    }
+}
+

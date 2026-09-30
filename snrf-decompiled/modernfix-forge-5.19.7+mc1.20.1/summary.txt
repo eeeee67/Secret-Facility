@@ -1,0 +1,9 @@
+Summary for /home/runner/work/Secret-Facility/Secret-Facility/modernfix-forge-5.19.7+mc1.20.1.jar
+Decompiled with CFR 0.152
+
+
+org.embeddedt.modernfix.textures.StbStitcher
+----------------------------
+
+packRects(net.minecraft.client.renderer.texture.Stitcher$Holder<T>[] )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 3 blocks at once
