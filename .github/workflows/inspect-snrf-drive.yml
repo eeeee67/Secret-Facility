@@ -1,0 +1,53 @@
+name: Inspect SNRF Google Drive Folder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch Google Drive folder page
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 60             -A 'Mozilla/5.0'             'https://drive.google.com/drive/folders/1C2RFlY-ImSySOpPYXwzcsDa8GE4oxdQk?usp=sharing'             -o drive-folder.html
+          wc -c drive-folder.html
+
+      - name: Extract SNRF file names and IDs
+        run: |
+          python3 - <<'PY'
+          import re, html
+          from pathlib import Path
+          s=Path('drive-folder.html').read_text(errors='ignore')
+          hits=[]
+
+          patterns=[
+            r'(?i)(?:\\.zip|\\.jar|\\.7z|\\.rar|Systemic Nuclear Research Facility|SNRF|V1\\.3\\.1|V1\\.3)[^"\\]{0,250}',
+            r'"([A-Za-z0-9_-]{20,40})"[^\n]{0,500}(?i:zip|jar|snrf|systemic|v1\\.3)',
+          ]
+          for p in patterns:
+            for m in re.findall(p,s):
+              if isinstance(m,tuple): m=' '.join(m)
+              m=html.unescape(str(m))
+              if m not in hits: hits.append(m)
+          Path('drive-scan.txt').write_text(
+            '\\n'.join(hits)[:50000], encoding='utf-8'
+          )
+          print('MATCHES:',len(hits))
+          print(Path('drive-scan.txt').read_text())
+          PY
+
+      - name: Upload folder metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-drive-metadata
+          path: |
+            drive-folder.html
+            drive-scan.txt
+          if-no-files-found: error
+          retention-days: 7
