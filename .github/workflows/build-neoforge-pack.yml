@@ -67,6 +67,85 @@ jobs:
           cd dist
           zip -qr ../RockyroadGamez-Secret-Facility-1.21.1-NeoForge.zip .
 
+      - name: Fetch official SNRF V1.3.1 source
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 \
+            -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36' \
+            'https://www.planetminecraft.com/project/systemic-nuclear-research-facility/?time_machine=y-2025' \
+            -o snrf-time-machine.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          from pathlib import Path
+          import html, re
+
+          src = Path('snrf-time-machine.html').read_text(errors='ignore')
+          class P(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+                  self.data=[]
+              def handle_starttag(self, tag, attrs):
+                  d=dict(attrs)
+                  if tag == 'a' and d.get('href'):
+                      self.links.append(urljoin(
+                          'https://www.planetminecraft.com/project/systemic-nuclear-research-facility/',
+                          html.unescape(d['href'])
+                      ))
+              def handle_data(self, data):
+                  self.data.append(data)
+
+          p=P(); p.feed(src)
+          links=[]
+          for u in p.links:
+              if any(k in u.lower() for k in ['download/mirror','drive.google.com']):
+                  if u not in links:
+                      links.append(u)
+
+          title=' '.join(' '.join(p.data).split())
+          Path('snrf-download-info.txt').write_text(
+              'TITLE=' + title[:1000] + '\n' +
+              'CANDIDATE_DOWNLOAD_LINKS\n' +
+              '\n'.join(links) + '\n',
+              encoding='utf-8'
+          )
+          print('TITLE:', title[:1000])
+          print('CANDIDATES:')
+          for u in links:
+              print(u)
+
+          gid=None
+          for u in links:
+              m=re.search(r'/file/d/([A-Za-z0-9_-]+)', u)
+              if m:
+                  gid=m.group(1)
+                  break
+          if gid:
+              Path('snrf-drive-id.txt').write_text(gid+'\n', encoding='utf-8')
+              print('GOOGLE_DRIVE_ID:', gid)
+          PY
+
+          if [ -s snrf-drive-id.txt ]; then
+            python3 -m pip install --disable-pip-version-check -q gdown
+            mkdir -p snrf-source
+            gdown --id "$(cat snrf-drive-id.txt)" -O snrf-source/SNRF-V1.3.1.zip
+            file snrf-source/SNRF-V1.3.1.zip
+            unzip -l snrf-source/SNRF-V1.3.1.zip | head -100 || true
+          fi
+
+      - name: Upload SNRF V1.3.1 retrieval
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-v1.3.1-official-source
+          path: |
+            snrf-time-machine.html
+            snrf-download-info.txt
+            snrf-drive-id.txt
+            snrf-source/**
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Upload build bundle
         uses: actions/upload-artifact@v4
         with:
