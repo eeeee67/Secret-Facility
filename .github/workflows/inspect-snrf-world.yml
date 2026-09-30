@@ -1,0 +1,57 @@
+name: Inspect Exact SNRF World Folder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch world folder page
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 60             -A 'Mozilla/5.0'             'https://drive.google.com/drive/folders/1TXROf7xpHEN61mkeIpGn7594t2NDbzvN'             -o world-folder.html
+          wc -c world-folder.html
+
+      - name: Extract world files
+        run: |
+          python3 - <<'PY'
+          import re, html
+          from pathlib import Path
+
+          s=Path('world-folder.html').read_text(errors='ignore')
+          # Look for Drive row records containing file/folder names and IDs.
+          names=re.findall(r'data-id="([A-Za-z0-9_-]{20,45})".{0,1200}?(?:aria-label|data-tooltip)="([^"]+)"',s,re.S)
+          out=[]
+          for fid,name in names:
+              name=html.unescape(name)
+              if fid not in [x.split("\t",1)[0] for x in out]:
+                  out.append(fid+"\t"+name)
+
+          # Also emit obvious serialized name/id pairs.
+          for m in re.findall(
+              r'\"([A-Za-z0-9_-]{20,45})\".{0,500}?\"([^"\\]{1,200}(?:\.mca|level\.dat|session\.lock|playerdata|region|data|poi|entities)[^"\\]{0,100})\"',
+              s,re.I|re.S):
+              fid,name=m
+              rec=fid+"\t"+html.unescape(name)
+              if rec not in out:
+                  out.append(rec)
+
+          Path('world-scan.txt').write_text('\n'.join(out)[:200000],encoding='utf-8')
+          print(Path('world-scan.txt').read_text())
+          PY
+
+      - name: Upload world metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-exact-world-metadata
+          path: |
+            world-folder.html
+            world-scan.txt
+          if-no-files-found: error
+          retention-days: 7
