@@ -80,12 +80,13 @@ def get_project(slug):
     return http_json(f"https://api.modrinth.com/v2/project/{urllib.parse.quote(slug, safe='')}")
 
 def get_versions(project, kind="mod"):
-    loader = "neoforge" if kind == "mod" else "minecraft"
-    qs = urllib.parse.urlencode({
-        "loaders": json.dumps([loader]),
+    params = {
         "game_versions": json.dumps([TARGET_MC]),
         "include_changelog": "false"
-    })
+    }
+    if kind == "mod":
+        params["loaders"] = json.dumps(["neoforge"])
+    qs = urllib.parse.urlencode(params)
     return http_json(f"https://api.modrinth.com/v2/project/{urllib.parse.quote(project['id'], safe='')}/version?{qs}")
 
 def get_version(version_id):
