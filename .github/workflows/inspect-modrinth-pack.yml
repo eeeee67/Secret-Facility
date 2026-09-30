@@ -1,0 +1,184 @@
+name: Inspect Modrinth Pack
+
+on:
+  push:
+    paths:
+      - "*.mrpack"
+      - ".github/workflows/inspect-modrinth-pack.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract Modrinth index
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist/modrinth-inspection
+
+          PACK="$(find . -maxdepth 1 -type f -name '*.mrpack' -print -quit)"
+          if [ -z "$PACK" ]; then
+            echo "No .mrpack file found in repository root."
+            exit 1
+          fi
+
+          python3 - "$PACK" <<'PY'
+          import json
+          import pathlib
+          import sys
+          import zipfile
+
+          pack = pathlib.Path(sys.argv[1])
+          out = pathlib.Path("dist/modrinth-inspection")
+          out.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(pack, "r") as z:
+              try:
+                  raw = z.read("modrinth.index.json")
+              except KeyError:
+                  print("ERROR: modrinth.index.json was not found inside the .mrpack")
+                  raise SystemExit(2)
+
+          index = json.loads(raw.decode("utf-8"))
+
+          (out / "modrinth.index.json").write_text(
+              json.dumps(index, indent=2),
+              encoding="utf-8"
+          )
+
+          files = index.get("files", [])
+          deps = index.get("dependencies", {})
+
+          mods = []
+          server_required = []
+          server_optional = []
+          client_required = []
+          client_optional = []
+
+          for item in files:
+              path = item.get("path", "")
+              if not path.startswith("mods/") or not path.lower().endswith(".jar"):
+                  continue
+
+              env = item.get("env", {})
+              client = env.get("client", "required")
+              server = env.get("server", "required")
+
+              mods.append({
+                  "path": path,
+                  "downloads": item.get("downloads", []),
+                  "hashes": item.get("hashes", {}),
+                  "env": {"client": client, "server": server}
+              })
+
+              if server == "required":
+                  server_required.append(path)
+              elif server == "optional":
+                  server_optional.append(path)
+
+              if client == "required":
+                  client_required.append(path)
+              elif client == "optional":
+                  client_optional.append(path)
+
+          report = {
+              "name": index.get("name"),
+              "versionId": index.get("versionId"),
+              "versionNumber": index.get("versionNumber"),
+              "formatVersion": index.get("formatVersion"),
+              "game": index.get("game"),
+              "dependencies": deps,
+              "total_mod_files": len(mods),
+              "server_required_mods": len(server_required),
+              "server_optional_mods": len(server_optional),
+              "client_required_mods": len(client_required),
+              "client_optional_mods": len(client_optional),
+              "mods": mods,
+              "server_required_paths": server_required,
+              "server_optional_paths": server_optional,
+              "client_required_paths": client_required,
+              "client_optional_paths": client_optional
+          }
+
+          (out / "modrinth-pack-report.json").write_text(
+              json.dumps(report, indent=2),
+              encoding="utf-8"
+          )
+
+          def base_name(path):
+              return pathlib.PurePosixPath(path).name
+
+          md = []
+          md.append("# Modrinth Pack Inspection")
+          md.append("")
+          md.append(f"- Pack: {pack.name}")
+          md.append(f"- Name: {index.get('name')}")
+          md.append(f"- Version: {index.get('versionNumber')}")
+          md.append(f"- Format: {index.get('formatVersion')}")
+          md.append(f"- Game: {index.get('game')}")
+          md.append("")
+          md.append("## Dependencies")
+          md.append("")
+          for key, value in deps.items():
+              md.append(f"- {key} = {value}")
+          md.append("")
+          md.append("## Mod counts")
+          md.append("")
+          md.append(f"- Total mod JARs: {len(mods)}")
+          md.append(f"- Server required: {len(server_required)}")
+          md.append(f"- Server optional: {len(server_optional)}")
+          md.append(f"- Client required: {len(client_required)}")
+          md.append(f"- Client optional: {len(client_optional)}")
+          md.append("")
+          md.append("## Server mod list")
+          md.append("")
+          for path in server_required:
+              md.append(f"- {base_name(path)}")
+
+          if server_optional:
+              md.append("")
+              md.append("### Server-optional mods")
+              md.append("")
+              for path in server_optional:
+                  md.append(f"- {base_name(path)}")
+
+          md.append("")
+          md.append("## Client-only / client-required differences")
+          md.append("")
+          for path in client_required:
+              if path not in server_required:
+                  md.append(f"- {base_name(path)} - client required, not server required")
+
+          if client_optional:
+              md.append("")
+              md.append("### Client-optional mods")
+              md.append("")
+              for path in client_optional:
+                  md.append(f"- {base_name(path)}")
+
+          (out / "MODRINTH-PACK-REPORT.md").write_text(
+              "\n".join(md) + "\n",
+              encoding="utf-8"
+          )
+
+          print(f"Total mod files: {len(mods)}")
+          print(f"Server required: {len(server_required)}")
+          print(f"Server optional: {len(server_optional)}")
+          print(f"Client required: {len(client_required)}")
+          print(f"Client optional: {len(client_optional)}")
+          PY
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Secret-Facility-Modrinth-Pack-Inspection
+          path: dist/modrinth-inspection/
+          if-no-files-found: error
+          retention-days: 30
