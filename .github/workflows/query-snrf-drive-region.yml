@@ -1,0 +1,33 @@
+name: Query SNRF Drive Region Metadata
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  query:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query public Drive children
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60             'https://www.googleapis.com/drive/v3/files?q=%271eGWq1m3PM4sr1ee4L67h0NhGa6TSY-jH%27%20in%20parents&fields=files(id,name,mimeType,size,modifiedTime)&pageSize=1000&key=AIzaSyD_InbmSFufIEps5UAt2NmB_3LvBH3Sz_8'             -o region-api.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open('region-api.json'))
+          files=d.get('files',[])
+          print('COUNT',len(files))
+          for f in sorted(files,key=lambda x:x.get('name','')):
+              print(f.get('id'), f.get('name'), f.get('mimeType'), f.get('size'))
+          PY
+      - name: Upload metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-region-api-metadata
+          path: region-api.json
+          if-no-files-found: error
+          retention-days: 7
