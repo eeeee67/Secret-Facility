@@ -1,0 +1,54 @@
+name: Inspect Exact SNRF V1.3.1 Drive Folder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exact V1.3.1 folder page
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --retry-delay 2 --max-time 60             -A 'Mozilla/5.0'             'https://drive.google.com/drive/folders/1BGAWSyinfO1K6kLTkX69v00fQPS2aPyN'             -o v131-folder.html
+          wc -c v131-folder.html
+
+      - name: Extract child file names and ids
+        run: |
+          python3 - <<'PY'
+          import re, html
+          from pathlib import Path
+
+          s=Path('v131-folder.html').read_text(errors='ignore')
+          # Google Drive embeds rows in a compact serialized form. Extract
+          # human-readable names and nearby IDs.
+          out=[]
+          for m in re.finditer(
+              r'(?P<id>[A-Za-z0-9_-]{20,45}).{0,1200}(?P<name>'
+              r'(?:SNRF|Systemic|V1\\.3|world|World|mods|Mods|\.zip|\.7z|\.rar|\.mrpack)[^"<\\]{0,180})',
+              s, flags=re.I|re.S):
+              name=html.unescape(m.group('name'))
+              rec=m.group('id')+'\t'+name
+              if rec not in out:
+                  out.append(rec)
+
+          Path('v131-scan.txt').write_text(
+              '\n'.join(out)[:100000], encoding='utf-8'
+          )
+          print(Path('v131-scan.txt').read_text())
+          PY
+
+      - name: Upload exact-folder metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: snrf-v1.3.1-drive-metadata
+          path: |
+            v131-folder.html
+            v131-scan.txt
+          if-no-files-found: error
+          retention-days: 7
