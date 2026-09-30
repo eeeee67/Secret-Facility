@@ -1,0 +1,55 @@
+name: Fetch Exact SNRF V1.3.1 Folder
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download exact SNRF V1.3.1 folder
+        run: |
+          set -euo pipefail
+          python3 -m pip install --disable-pip-version-check -q gdown
+          mkdir -p snrf-v1.3.1
+          gdown --folder 'https://drive.google.com/drive/folders/1BGAWSyinfO1K6kLTkX69v00fQPS2aPyN'             -O snrf-v1.3.1
+          echo '--- DOWNLOADED ---'
+          find snrf-v1.3.1 -type f -printf '%p %s bytes\n' | sort | head -500
+
+      - name: Verify world archive
+        run: |
+          set -euo pipefail
+          echo '--- CANDIDATES ---'
+          find snrf-v1.3.1 -type f \(             -iname '*Systemic Nuclear Research Facility*' -o             -iname '*V1.3.1*' -o             -iname '*V1.3*' -o             -iname '*.zip' -o             -iname '*.7z' -o             -iname '*.rar'           \) -printf '%p %s bytes\n' | sort | head -500
+
+          echo '--- ARCHIVE CONTENTS ---'
+          while IFS= read -r f; do
+            echo "===== $f ====="
+            case "$f" in
+              *.zip) unzip -l "$f" | head -150 || true ;;
+              *.7z|*.rar) 7z l "$f" | head -150 || true ;;
+            esac
+          done < <(find snrf-v1.3.1 -type f \( -iname '*.zip' -o -iname '*.7z' -o -iname '*.rar' \) | sort)
+
+      - name: Package exact V1.3.1 source
+        run: |
+          set -euo pipefail
+          cd snrf-v1.3.1
+          zip -qr ../SNRF-V1.3.1-Exact-Official-Source.zip .
+          cd ..
+          ls -lh SNRF-V1.3.1-Exact-Official-Source.zip
+
+      - name: Upload exact source
+        uses: actions/upload-artifact@v4
+        with:
+          name: SNRF-V1.3.1-Exact-Official-Source
+          path: |
+            SNRF-V1.3.1-Exact-Official-Source.zip
+            snrf-v1.3.1/**
+          if-no-files-found: error
+          retention-days: 7
