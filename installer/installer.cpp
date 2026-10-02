@@ -16,7 +16,7 @@ static bool WritePack(const std::wstring& path) {
     return ok;
 }
 
-int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int) {
+int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     wchar_t userProfile[MAX_PATH] = {};
     DWORD n = GetEnvironmentVariableW(L"USERPROFILE", userProfile, MAX_PATH);
 
