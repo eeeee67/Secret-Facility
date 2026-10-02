@@ -121,7 +121,7 @@ if ((git remote get-url origin) -notmatch [regex]::Escape($Repo)) {
     throw "This script must be run from the RockyRoadGames/Secret-Facility repository."
 }
 
-if ((git status --porcelain).Trim()) {
+if (((@(git status --porcelain) | ForEach-Object { $_.ToString() }) -join "`n").Trim()) {
     throw "Working tree has uncommitted changes. Commit/stash them before running this release builder."
 }
 
