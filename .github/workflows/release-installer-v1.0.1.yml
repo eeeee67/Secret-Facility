@@ -27,7 +27,7 @@ jobs:
 
       - name: Build Windows installer
         run: |
-          x86_64-w64-mingw32-g++ -I. -Os -s -municode installer/installer.cpp             -static-libgcc -static-libstdc++             -o Secret-Facility-Installer-1.0.1.exe             -luser32 -lshell32
+          x86_64-w64-mingw32-g++ -I. -Os -s -municode -mwindows installer/installer.cpp             -static-libgcc -static-libstdc++             -o Secret-Facility-Installer-1.0.1.exe             -luser32 -lshell32
           file Secret-Facility-Installer-1.0.1.exe
 
       - name: Create GitHub release
