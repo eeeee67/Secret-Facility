@@ -1,20 +1,10 @@
 #include <windows.h>
 #include <shellapi.h>
+#include <urlmon.h>
 #include <string>
 
-#include "pack_data.h"
-
-static bool WritePack(const std::wstring& path) {
-    HANDLE h = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr,
-                           CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (h == INVALID_HANDLE_VALUE) return false;
-
-    DWORD written = 0;
-    bool ok = WriteFile(h, PACK_DATA, PACK_SIZE, &written, nullptr) &&
-              written == PACK_SIZE;
-    CloseHandle(h);
-    return ok;
-}
+static const wchar_t* PACK_URL =
+    L"https://github.com/RockyRoadGames/Secret-Facility/releases/download/v1.0.1/Secret-Facility-1.0.1.mrpack";
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     wchar_t userProfile[MAX_PATH] = {};
@@ -32,12 +22,18 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     CreateDirectoryW(downloads.c_str(), nullptr);
     CreateDirectoryW(dir.c_str(), nullptr);
 
-    std::wstring packPath = dir + L"\\Secret-Facility-1.0.0.mrpack";
+    std::wstring packPath = dir + L"\\Secret-Facility-1.0.1.mrpack";
 
-    if (!WritePack(packPath)) {
-        MessageBoxW(nullptr,
-                    L"Could not write the Secret Facility modpack to your Downloads folder.",
-                    L"Secret Facility Installer", MB_OK | MB_ICONERROR);
+    DeleteFileW(packPath.c_str());
+
+    HRESULT hr = URLDownloadToFileW(nullptr, PACK_URL, packPath.c_str(), 0, nullptr);
+
+    if (FAILED(hr)) {
+        MessageBoxW(
+            nullptr,
+            L"Could not download the Secret Facility 1.0.1 modpack.\n\n"
+            L"Check your internet connection and try the installer again.",
+            L"Secret Facility Installer", MB_OK | MB_ICONERROR);
         return 2;
     }
 
@@ -47,15 +43,15 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     if ((INT_PTR)result <= 32) {
         MessageBoxW(
             nullptr,
-            L"The modpack was extracted successfully, but Windows could not open it automatically.\n\n"
-            L"Open the .mrpack file in Downloads\\Secret Facility with Modrinth App.",
+            L"The modpack downloaded successfully, but Windows could not open it automatically.\n\n"
+            L"Open Downloads\\Secret Facility\\Secret-Facility-1.0.1.mrpack with Modrinth App.",
             L"Secret Facility Installer", MB_OK | MB_ICONINFORMATION);
         return 0;
     }
 
     MessageBoxW(
         nullptr,
-        L"Secret Facility has been prepared in Downloads\\Secret Facility.\n\n"
+        L"Secret Facility 1.0.1 has been downloaded to Downloads\\Secret Facility.\n\n"
         L"The .mrpack was opened for Modrinth App import.",
         L"Secret Facility Installer", MB_OK | MB_ICONINFORMATION);
 
