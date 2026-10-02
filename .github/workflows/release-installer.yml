@@ -1,0 +1,50 @@
+name: Build Secret Facility Installer Release
+
+on:
+  push:
+    branches:
+      - release-installer-v1.0.0
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-x86-64
+
+      - name: Create embedded modpack header
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          data = Path("Redstone idk 1.0.0.mrpack").read_bytes()
+          out = Path("pack_data.h")
+          with out.open("w", encoding="ascii") as f:
+              f.write("const unsigned char PACK_DATA[] = {")
+              for i, b in enumerate(data):
+                  if i % 16 == 0:
+                      f.write("\n")
+                  f.write(f"0x{b:02x},")
+              f.write("\n};\n")
+              f.write(f"const unsigned int PACK_SIZE = {len(data)}u;\n")
+          print(f"Embedded {len(data)} bytes.")
+
+      - name: Build Windows installer
+        run: |
+          x86_64-w64-mingw32-g++ -Os -s -municode installer/installer.cpp             -static-libgcc -static-libstdc++             -o Secret-Facility-Installer.exe             -luser32 -lshell32
+          file Secret-Facility-Installer.exe
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "Redstone idk 1.0.0.mrpack" "Secret-Facility-1.0.0.mrpack"
+          gh release create v1.0.0             "Secret-Facility-Installer.exe"             "Secret-Facility-1.0.0.mrpack"             --title "Secret Facility v1.0.0"             --notes "First friend-installable Secret Facility client release. Minecraft 1.21.1 / NeoForge. The Windows installer contains the matching Modrinth pack and opens it for Modrinth App import."
