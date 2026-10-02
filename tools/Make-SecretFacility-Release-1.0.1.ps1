@@ -4,7 +4,7 @@ $ErrorActionPreference = "Stop"
 $Repo = "RockyRoadGames/Secret-Facility"
 $Branch = "release-installer-v1.0.1"
 $Version = "1.0.1"
-$Root = Join-Path $env:TEMP "SecretFacilityRelease101"
+$Root = (git rev-parse --show-toplevel).Trim()
 $PackPath = Join-Path $Root "Secret-Facility-1.0.1.mrpack"
 
 $ServerMods = "C:\MinecraftServer\SecretFacility\mods"
@@ -115,14 +115,19 @@ Write-Host " SECRET FACILITY v1.0.1 RELEASE BUILDER" -ForegroundColor Cyan
 Write-Host "============================================" -ForegroundColor Cyan
 Write-Host ""
 
-if (Test-Path $Root) {
-    Remove-Item $Root -Recurse -Force
-}
-
-gh repo clone $Repo $Root | Out-Host
 Set-Location $Root
 
+if ((git remote get-url origin) -notmatch [regex]::Escape($Repo)) {
+    throw "This script must be run from the RockyRoadGames/Secret-Facility repository."
+}
+
+if ((git status --porcelain).Trim()) {
+    throw "Working tree has uncommitted changes. Commit/stash them before running this release builder."
+}
+
 git fetch origin main | Out-Host
+git checkout main | Out-Host
+git pull origin main | Out-Host
 git checkout -B $Branch origin/main | Out-Host
 
 $Stage = Join-Path $Root "_mrpack_stage"
