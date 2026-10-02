@@ -1,6 +1,12 @@
 
 $ErrorActionPreference = "Stop"
 
+# Windows PowerShell 5.1 may default to older TLS versions.
+# Modrinth requires modern HTTPS, so force TLS 1.2 for the API calls.
+if ($PSVersionTable.PSVersion.Major -le 5) {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+}
+
 $Repo = "RockyRoadGames/Secret-Facility"
 $Branch = "release-installer-v1.0.1"
 $Version = "1.0.1"
@@ -40,8 +46,10 @@ function Is-Excluded([string]$Name) {
 
 function Get-ModrinthMatch([string]$Path) {
     $sha1 = Get-Hash $Path "SHA1"
+    $fileName = Split-Path $Path -Leaf
     $url = "https://api.modrinth.com/v2/version_file/$sha1?algorithm=sha1"
 
+    # First try the exact file hash. This is the most reliable method.
     try {
         $response = Get-Json $url
 
@@ -55,38 +63,70 @@ function Get-ModrinthMatch([string]$Path) {
             $version = $response
         }
         else {
-            return $null
+            $version = $null
         }
 
-        $file = $null
-
-        if ($version.files) {
+        if ($version -and $version.files) {
             $file = @($version.files | Where-Object {
                 $_.hashes.sha1 -and $_.hashes.sha1.ToLowerInvariant() -eq $sha1
             }) | Select-Object -First 1
 
             if (-not $file) {
                 $file = @($version.files | Where-Object {
-                    $_.filename -eq (Split-Path $Path -Leaf)
+                    $_.filename -eq $fileName
                 }) | Select-Object -First 1
             }
-        }
 
-        if (-not $file) {
-            return $null
+            if ($file) {
+                return [PSCustomObject]@{
+                    Version = $version
+                    File = $file
+                    Sha1 = $sha1
+                    Sha512 = Get-Hash $Path "SHA512"
+                    LocalPath = $Path
+                }
+            }
         }
+    }
+    catch {
+        # Fall through to filename/project lookup below.
+    }
 
-        [PSCustomObject]@{
-            Version = $version
-            File = $file
-            Sha1 = $sha1
-            Sha512 = Get-Hash $Path "SHA512"
-            LocalPath = $Path
+    # The exact server JAR may have been downloaded from CurseForge or another
+    # source, so its hash can differ from the Modrinth copy even when the mod
+    # and version are the same. Search Modrinth for the exact filename/project.
+    try {
+        $query = [Uri]::EscapeDataString(([IO.Path]::GetFileNameWithoutExtension($Path)))
+        $search = Get-Json "https://api.modrinth.com/v2/search?query=$query&limit=10"
+
+        foreach ($hit in @($search.hits)) {
+            if (-not $hit.project_id) {
+                continue
+            }
+
+            $versionsUrl = "https://api.modrinth.com/v2/project/$($hit.project_id)/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D"
+            $versions = Get-Json $versionsUrl
+
+            foreach ($version in @($versions)) {
+                foreach ($file in @($version.files)) {
+                    if ($file.filename -eq $fileName) {
+                        return [PSCustomObject]@{
+                            Version = $version
+                            File = $file
+                            Sha1 = $sha1
+                            Sha512 = Get-Hash $Path "SHA512"
+                            LocalPath = $Path
+                        }
+                    }
+                }
+            }
         }
     }
     catch {
         return $null
     }
+
+    return $null
 }
 
 function ClientEnv([string]$Environment) {
@@ -236,7 +276,7 @@ foreach ($candidate in $Candidates) {
 
 if ($UnresolvedServer.Count -gt 0) {
     Write-Host ""
-    Write-Host "These server JARs could not be resolved from Modrinth." -ForegroundColor Red
+    Write-Host "These server JARs could not be resolved from Modrinth (including filename fallback)." -ForegroundColor Red
     $UnresolvedServer | ForEach-Object { Write-Host (" - " + [IO.Path]::GetFileName($_.Path)) -ForegroundColor Red }
     throw "Cannot safely build v1.0.1 until unresolved server mods are identified."
 }
