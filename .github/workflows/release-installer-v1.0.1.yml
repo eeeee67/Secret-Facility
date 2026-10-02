@@ -21,17 +21,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y g++-mingw-w64-x86-64
 
-      - name: Create embedded modpack header
-        run: |
-          python3 -c 'from pathlib import Path; data=Path("Secret-Facility-1.0.1.mrpack").read_bytes(); f=Path("pack_data.h").open("w",encoding="ascii"); f.write("const unsigned char PACK_DATA[] = {"); [f.write(("\\n" if i%16==0 else "")+f"0x{b:02x},") for i,b in enumerate(data)]; f.write(f"\\n}};\\nconst unsigned int PACK_SIZE = {len(data)}u;\\n"); f.close(); print(f"Embedded {len(data)} bytes.")'
+      - name: Download release modpack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download v1.0.1 --repo "${{ github.repository }}" --pattern "Secret-Facility-1.0.1.mrpack" --dir . --clobber
 
       - name: Build Windows installer
         run: |
-          x86_64-w64-mingw32-g++ -I. -Os -s -municode -mwindows installer/installer.cpp             -static-libgcc -static-libstdc++             -o Secret-Facility-Installer-1.0.1.exe             -luser32 -lshell32
+          x86_64-w64-mingw32-g++ -Os -s -municode -mwindows installer/installer.cpp -static-libgcc -static-libstdc++ -o Secret-Facility-Installer-1.0.1.exe -luser32 -lshell32 -lurlmon
           file Secret-Facility-Installer-1.0.1.exe
 
-      - name: Create GitHub release
+      - name: Upload installer to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create v1.0.1             "Secret-Facility-Installer-1.0.1.exe"             "Secret-Facility-1.0.1.mrpack"             --repo "${{ github.repository }}"             --title "Secret Facility v1.0.1"             --notes "Updated Secret Facility client pack generated from the current 1.21.1 NeoForge server mod set."
+        run: gh release upload v1.0.1 "Secret-Facility-Installer-1.0.1.exe" --repo "${{ github.repository }}" --clobber
