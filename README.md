@@ -2,6 +2,18 @@
 
 A huge Minecraft 1.21.1 NeoForge underground government-style research facility project.
 
+## One-click client installer
+
+Download Install-SecretFacility.cmd and double-click it.
+
+The installer downloads the Redstone idk 1.0.0 Modrinth pack from this repository and opens the modpack for import into Modrinth App.
+
+Target:
+- Minecraft 1.21.1
+- NeoForge
+
+IMPORTANT: this repository is currently private. A friend must have access to the repository before the installer can download the pack.
+
 ## What is in this repository
 
 - SNRF 1.20.1 Forge source JARs and world-variable files uploaded for compatibility research.
@@ -13,20 +25,11 @@ A huge Minecraft 1.21.1 NeoForge underground government-style research facility 
 
 ## Build the 1.21.1 pack
 
-Open **Actions → Build Secret Facility NeoForge Pack → Run workflow**.
+Open Actions, then Build Secret Facility NeoForge Pack, then Run workflow.
 
-For the normal fast build, leave **full_decompile** off.
+For the normal fast build, leave full_decompile off.
 
-Turn **full_decompile** on when we need to inspect the uploaded SNRF JAR code for a hard compatibility problem.
-
-The workflow targets Minecraft 1.21.1 + NeoForge, resolves the selected base stack, scans every uploaded JAR for mod metadata, adds compatible replacements, follows required dependencies, and produces:
-
-- `mods/`
-- `resourcepacks/`
-- `datapacks/`
-- `reports/compatibility-report.json`
-- `reports/snrf-upload-inventory.json`
-- optional `decompiled/`
+The workflow targets Minecraft 1.21.1 + NeoForge and produces the generated pack bundle as a GitHub Actions artifact.
 
 ## Current project direction
 
